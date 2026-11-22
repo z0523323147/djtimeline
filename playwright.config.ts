@@ -10,7 +10,7 @@ export default defineConfig({
     { name: output + '-phone', testIgnore: /account\.spec\.ts/, use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
     { name: output + '-short', testIgnore: /account\.spec\.ts/, use: { viewport: { width: 1280, height: 600 } } },
   ]), ...['account-site','connected'].flatMap(output => [
-    { name: output + '-desktop', testMatch: /account\.spec\.ts/, use: { viewport: {width:1280,height:900} } },
-    { name: output + '-phone', testMatch: /account\.spec\.ts/, use: { viewport: {width:390,height:844} } },
-  ])],
+    { name: output + '-desktop', testMatch: output==='connected'?/(account|planner|overnight)\.spec\.ts/:/account\.spec\.ts/, use: { viewport: {width:1280,height:900} } },
+    { name: output + '-phone', testMatch: output==='connected'?/(account|planner|overnight)\.spec\.ts/:/account\.spec\.ts/, use: { viewport: {width:390,height:844}, isMobile: true, hasTouch: true } },
+  ]), { name: 'connected-short', testMatch: /(planner|overnight)\.spec\.ts/, use: {viewport:{width:1280,height:600}} }],
 });

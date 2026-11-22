@@ -1,6 +1,6 @@
 # Current project state
 
-Authority: this concise index and [decisions](decisions.md) resolve current behavior; dated sections in [plan](../plan.md), [backlog](../backlog.md) and [verification](verification.md) preserve history. Updated 2026-10-26 by repository inspection; this update does not establish new hosted behavior.
+This index and [decisions](decisions.md) document current behavior. Dated sections in [plan](../plan.md), [backlog](../backlog.md) and [verification](verification.md) preserve history. Updated 2026-11-22 with local E28 evidence.
 
 Active source is shared Astro/Svelte in `src/`. Astro owns routes/shell; Svelte owns views; DOM-independent parsing/model/filter/persistence modules remain separate. `dj-set-timeline-v2.html` and other root HTML iterations are preserved history. Outputs are `dist/site/`, `dist/party-map.html` (local, no automatic network) and `dist/party-map-connected.html` (Supabase, inline SDK/public config). Both downloadable editions have inline CSS/JS and no required sibling assets. Builds share components; generated dist is tracked.
 
@@ -13,6 +13,8 @@ Current product is track-first: empty workspace/My plans; Add track dialog with 
 Auth uses managed Supabase email/password; browser client keys are public. Confirmation-off ownership is unverified. Committed edits save automatically using expected revisions, stable operation IDs, recovery and conflict copies. LocalStorage caches complete account-scoped snapshots/outbox, with explicit unavailable-storage feedback. Current update fallback polls every 15 seconds/on focus; private Realtime and IndexedDB are future work.
 
 Legacy notes preserve inherited genre/time, parentheses, markers, Hebrew/Russian/English, sequential twelve-hour rollover and unknown endings. Equal diagram spacing supplies estimates, never exact transition evidence. Authored v2 timing uses explicit 24-hour/day-offset evidence; ambiguous source clocks need a chosen interpretation before mixing current-time tracks.
+
+2026-11-22 E28 implementation adds visible start/end days and absolute overnight ordering through the editor. Fresh Add track uses the final chronological track’s explicit end or the current clock fallback. Hip-hop and `100` share red cues while retaining distinct sections and labels. The two connected editions support in-app password recovery using an ephemeral Supabase session. Hosted recovery delivery depends on a code template and eligible sender. See the [E28 execution record](tasks/planner-improvements.md) and [mail setup](supabase-setup.md#password-recovery-by-code).
 
 Historical evidence: 2026-10-12 records original account import/reload/export and user-confirmed migration 005; later local ruler checks are in verification. They do not establish hosted A/B/anonymous isolation, all real v2 edit/reconnect paths, native screen-reader/zoom, server password/rate-limit/recovery policy, HTTPS/CSP, or private push. Existing E14/E15/E16 gates remain open. No deployment or hosted configuration change is authorized by workflow adoption.
 

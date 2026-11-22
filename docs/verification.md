@@ -1,5 +1,9 @@
 # Verification — current workflow evidence 2026-10-26
 
+## E28 local verification — 2026-11-22
+
+The local release gate passed all 11 operations, including 36 Node tests, 94 Chromium tests, all three builds and local HTML byte reproducibility. Browser tests covered the website and direct-file editions, with intercepted Supabase responses for the connected paths. See the [execution record](tasks/planner-improvements.md) for timing, account and hosted evidence.
+
 ## Local workflow adoption — E23–E27
 
 Scope: project documentation, two local skill packages, fixed command wrappers, synthetic tooling tests and additive CI checks. [Implementation task](tasks/workflow-adoption.md) and [real pilot](tasks/pilot-doc-links.md) record all eight pillars. [Current state](current-state.md) and [decisions](decisions.md) supersede obsolete historical manual-section/explicit-save/mail-code/annotation guidance. Older app evidence below remains dated history.

@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import {formatTime} from '../lib/documents';
   import type { Model } from '../lib/parser';
-  import { boundary, changeTime, fullClock, color, isHip, position } from '../lib/timeline';
+  import { boundary, changeTime, fullClock, color, hipChanges, position } from '../lib/timeline';
   export let model: Model;
   export let selected: number;
   export let focused = false;
@@ -28,6 +28,7 @@
   $: hours = ticks.filter(t=>t===start||t===end||t%hourStep===0).filter(t=>t===start||t===end||position(t,start,end,width)>42&&width-position(t,start,end,width)>42);
   $: minutes = ticks.filter(t=>t!==start&&t!==end&&t%60!==0&&t%minuteStep===0);
   $: current = model.sections.find(s=>s.id===selected);
+  $: transitions = hipChanges(model);
   $: display = model.clock24?formatTime:fullClock;
   $: next = current ? model.sections[current.id+1] : undefined;
   $: ending = current ? next?.start===current.end?changeTime(next):current.end>current.start?(current.tracks.at(-1)?.explicitEnd!==undefined?'':'~')+display(current.end):'not recorded' : '';
@@ -42,7 +43,7 @@
 <section class="timeline-dock" bind:this={dock} aria-labelledby="overview-heading">
   <div class="timeline-head">
     <h2 id="overview-heading" tabindex="-1">Party timeline</h2>
-    <div class="legend" aria-label="Genre colors"><span><i class="dot" style="--color:var(--cyan)"></i>Other genres</span><span><i class="dot" style="--color:var(--hip)"></i>Hip-hop</span><span><i class="dot" style="--color:var(--fire)"></i>Peak</span></div>
+    <div class="legend" aria-label="Genre colors"><span><i class="dot" style="--color:var(--cyan)"></i>Other genres</span><span><i class="dot" style="--color:var(--hip)"></i>Hip-hop / 100</span><span><i class="dot" style="--color:var(--fire)"></i>Peak</span></div>
   </div>
   <div class="party-summary" bind:clientWidth={mapWidth}>
     <svg viewBox={'-6 0 '+(width+12)+' '+(highlighted?92:66)} style={'height:'+(highlighted?92:66)+'px'} role="group" aria-label="Party time ruler">
@@ -61,6 +62,10 @@
           {#if section.tracks.some(t=>t.isBanger)}<line x1={left} x2={Math.min(width,left+barWidth)} y1="62" y2="62" stroke="var(--fire)" stroke-width="2"/>{/if}
         </g>
       {/each}
+      {#each transitions as {section, entering, label}}
+        {@const x = position(section.start,start,end,width)}
+        <path class="genre-transition" data-direction={entering?'in':'out'} d={'M'+x+' 37v-5l'+(entering?5:-5)+' 3z'} fill="var(--hip)" pointer-events="none"><title>{label}</title></path>
+      {/each}
       {#if highlighted&&current}
         <g class="section-boundaries" aria-label={entryLabel+', '+exitLabel}>
           <line class="boundary-guide" x1={position(current.start,start,end,width)} x2={Math.max(0,entryX-labelShift)+entryWidth/2} y1="64" y2="70"/>
@@ -78,7 +83,7 @@
   <div class="section-buttons" role="group" aria-label="Genre sequence">
     {#each model.sections as s}
       <button data-section={s.id} class:wide={s.genre.length>15||s.genre==='Unspecified'} class:terminal-section={s.start===s.end} class:lit={selected===s.id} style={'--genre:'+color(s.genre)} aria-label={s.genre+', '+boundary(s)+', open '+s.tracks.length+' tracks'} aria-pressed={selected===s.id} title={boundary(s)+(s.start===s.end?' · ending not noted':'')} onclick={()=>select(s.id)}>
-        <span class="genre-label"><span class="genre-name" dir="auto">{isHip(s.genre)?'Hip-hop':s.genre}</span><span class="genre-time" dir="ltr">{changeTime(s)}</span></span><span class="section-count" aria-label={s.tracks.length+' tracks'}>{s.tracks.length}</span>
+        <span class="genre-label"><span class="genre-name" dir="auto">{s.genre}</span><span class="genre-time" dir="ltr">{changeTime(s)}</span></span><span class="section-count" aria-label={s.tracks.length+' tracks'}>{s.tracks.length}</span>
       </button>
     {/each}
   </div>

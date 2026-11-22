@@ -2,6 +2,102 @@ import {test,expect} from './fixtures';import {mock,login,url,base,ids,user} fro
 async function rail(page:any){const mobile=page.locator('.mobile-plans');if(await mobile.isVisible()&&await mobile.getAttribute('aria-expanded')==='false')await mobile.click();}
 async function open(page:any){await page.locator('.account-layout').waitFor({state:'visible'});await rail(page);await page.getByRole('button',{name:'Open A private plan',exact:true}).click();await expect(page.locator('#cloud-plan-title')).toHaveText('A private plan');}
 async function add(page:any,title:string,start='01:00',genre='House',end=''){await page.getByRole('button',{name:'+ Add track',exact:true}).click();await page.getByLabel('Track name',{exact:true}).fill(title);await page.getByLabel('Genre',{exact:true}).fill(genre);await page.getByLabel('Start time',{exact:true}).fill(start);if(end)await page.getByLabel('End time (optional)',{exact:true}).fill(end);await page.locator('.track-dialog').getByRole('button',{name:'Add track',exact:true}).click();await expect(page.locator('.track-dialog')).not.toBeVisible();}
+test('email recovery verifies a code privately and updates only its account', async ({page, context}, info) => {
+ const api = await mock(page);
+ await page.goto(url(info.project.name));
+ const begin = () => page.getByRole('button', {name:'Forgot password?'}).click();
+ const send = () => page.getByRole('button', {name:'Send recovery code'}).click();
+ const back = () => page.getByRole('button', {name:'Back to sign in'}).click();
+ const email = page.getByLabel('Email address', {exact:true});
+ const status = page.locator('.account-status');
+ const alert = page.getByRole('alert');
+ const newPassword = page.getByLabel('New password', {exact:true});
+ const confirmation = page.getByLabel('Confirm new password', {exact:true});
+ const changePassword = page.getByRole('button', {name:'Change password'});
+ const verify = async (code:string) => {
+   await page.getByLabel('Recovery code').fill(code);
+   await page.getByRole('button', {name:'Verify code'}).click();
+ };
+ await begin();
+ await email.fill('unknown@example.test');
+ await send();
+ await expect(status).toContainText('If the address can receive');
+ const genericResponse = await status.textContent();
+ await page.getByRole('button', {name:'Request a new code'}).click();
+ await email.fill('a@example.test');
+ await context.setOffline(true);
+ await send();
+ await expect(alert).toContainText('Connect to the internet');
+ await context.setOffline(false);
+ await send();
+ await expect(status).toHaveText(genericResponse!);
+
+ for (const invalid of ['000000','654321','777777']) {
+   await verify(invalid);
+   await expect(alert).toContainText('could not be verified');
+   await expect(newPassword).toHaveCount(0);
+ }
+ await verify('999999');
+ await expect(alert).toContainText('Too many attempts');
+ await verify('111111');
+ await expect(alert).toContainText('Could not connect');
+ await verify('123456');
+ await expect(newPassword).toBeVisible();
+ await expect(page.getByRole('heading',{name:'My plans',exact:true})).toHaveCount(0);
+ expect(await page.evaluate(() => Object.keys(localStorage).filter(key => /^party-map-(auth|recovery)-/.test(key)))).toEqual([]);
+ await newPassword.fill('Short');
+ await confirmation.fill('Short');
+ await changePassword.click();
+ expect(await newPassword.evaluate(input => (input as HTMLInputElement).validity.tooShort)).toBe(true);
+ await newPassword.fill('Synthetic-password-new');
+ await confirmation.fill('Different-password-123');
+ await changePassword.click();
+ await expect(alert).toContainText('must match');
+ expect(api.updates).toEqual([]);
+ await back();
+ await login(page,'b@example.test');
+ await rail(page);
+ await expect(page.locator('.account-plans')).not.toContainText('A private plan');
+ await page.getByRole('button', {name:'Sign out'}).click();
+
+ await begin();
+ await email.fill('a@example.test');
+ await send();
+ await verify('123456');
+ await expect(newPassword).toBeVisible();
+ await page.reload();
+ await expect(newPassword).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'My plans',exact:true})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Forgot password?'})).toBeVisible();
+ expect(api.updates).toEqual([]);
+
+ await begin();
+ await email.fill('a@example.test');
+ // Simulate returning with a used code, even if a send is rate-limited.
+ await page.route(base+'/auth/v1/recover',route=>route.request().method()==='OPTIONS'?route.fallback():route.fulfill({status:429,json:{code:'over_email_send_rate_limit'},headers:{'access-control-allow-origin':'*'}}));
+ await send();
+ await expect(status).toHaveText(genericResponse!);
+ await verify('123456');
+ await expect(alert).toContainText('could not be verified');
+ await page.unroute(base+'/auth/v1/recover');
+ await page.getByRole('button', {name:'Request a new code'}).click();
+ await send();
+ await verify('123456');
+ await newPassword.fill('Synthetic-password-new');
+ await confirmation.fill('Synthetic-password-new');
+ await changePassword.click();
+ await expect(status).toContainText('Password changed');
+ expect(api.updates).toEqual([ids.a]);
+
+ const signIn = page.getByRole('button', {name:'Sign in', exact:true});
+ const password = page.getByLabel('Password', {exact:true});
+ await password.fill('Synthetic-password-123');
+ await signIn.click();
+ await expect(alert).toContainText('incorrect');
+ await password.fill('Synthetic-password-new');
+ await signIn.click();
+ await open(page);
+});
 test('email/password errors, empty launch, private plans, account switching and reload',async({page},info)=>{
  await mock(page);await page.goto(url(info.project.name));await page.getByLabel('Email address',{exact:true}).fill('a@example.test');await page.getByLabel('Password',{exact:true}).fill('wrong');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.getByRole('alert')).toContainText('incorrect');await expect(page.getByLabel('Password',{exact:true})).toHaveValue('');
  await login(page,'a@example.test');await expect(page.locator('.overview')).toHaveCount(0);await expect(page.locator('.plan-empty')).toBeVisible();await open(page);await expect(page.locator('.overview')).toHaveCount(0);await page.reload();await expect(page.locator('.plan-empty')).toBeVisible();await page.getByRole('button',{name:'Sign out',exact:true}).click();await login(page,'b@example.test');await rail(page);await expect(page.locator('.account-plans')).not.toContainText('A private plan');

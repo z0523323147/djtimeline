@@ -3,6 +3,7 @@ import { createAuthStorage } from './auth-storage';
 import { createClient, type User } from '@supabase/supabase-js';
 import { validateDocument } from './documents';
 import type { AccountService, AccountUser, PrivatePlan } from './account';
+import { minimumPasswordLength } from './account';
 
 export function createAccountService(url: string, key: string): AccountService {
   validatePublicAuthConfig(url, key);
@@ -42,7 +43,7 @@ export function createAccountService(url: string, key: string): AccountService {
       if (error) throw error;
     },
     async signUp(email, password) {
-      if (password.length < 12) throw new Error('Choose a password of at least 12 characters for a new account.');
+      if (password.length < minimumPasswordLength) throw new Error(`Choose a password of at least ${minimumPasswordLength} characters for a new account.`);
       const { data, error } = await client.auth.signUp({ email, password });
       if (error) throw error;
       return Boolean(data.session);
@@ -50,6 +51,40 @@ export function createAccountService(url: string, key: string): AccountService {
     async signOut() {
       const { error } = await client.auth.signOut({ scope: 'local' });
       if (error) throw error;
+    },
+    recovery: {
+      async requestCode(email) {
+        const {error} = await client.auth.resetPasswordForEmail(email);
+        // Use the same response for address-specific outcomes, including delivery restrictions.
+        if (error && !error.status) throw error;
+      },
+      async verifyCode(email, code) {
+        // Verification creates a session. Keep it out of the normal client, browser storage and other tabs.
+        const recovery = createClient(url, key, {
+          auth: { storageKey: `party-map-recovery-${crypto.randomUUID()}`, persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+        }).auth;
+        let closed = false;
+        const close = () => { closed = true; void recovery.dispose(); };
+        try {
+          const {data, error} = await recovery.verifyOtp({email, token:code, type:'recovery'});
+          if (error) throw error;
+          const verified = data.session?.user;
+          if (!verified?.id || verified.email?.toLowerCase() !== email.toLowerCase()) throw new Error('Recovery account could not be verified.');
+          return {
+            close,
+            async updatePassword(password) {
+              if (password.length < minimumPasswordLength) throw new Error(`Use at least ${minimumPasswordLength} characters.`);
+              if (closed) throw new Error('Recovery was closed.');
+              const {error} = await recovery.updateUser({password});
+              if (error) throw error;
+              close();
+            },
+          };
+        } catch (error) {
+          close();
+          throw error;
+        }
+      },
     },
     async listPlans(userId, page) {
       const { data, error } = await client.from('club_plans').select('id,name,created_at,updated_at,song_count').eq('owner_id', userId).order('updated_at', { ascending: false }).order('id').range(page * 50, page * 50 + 49);

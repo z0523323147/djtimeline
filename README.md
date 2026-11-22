@@ -7,8 +7,8 @@ A track-first DJ planner built with Astro and Svelte. Open a plan, see the whole
 ## Features
 
 - Empty initial workspace with searchable My plans, desktop rail/collapse and mobile plan switcher.
-- Compact **Add track** dialog: name, manual genre with existing-genre suggestions, current-time default you can override, and optional ending.
-- Automatic contiguous genre sections. No manual Add section step. An explicit ending before the next track leaves a real blank gap; omitted endings follow the next known start.
+- Compact **Add track** dialog with genre suggestions, editable day offsets and an optional ending. A fresh track starts at the last chronological track’s explicit end when available, or at the current clock time. The dialog suggests a day for overnight entries.
+- Automatic contiguous genre sections. An explicit ending before the next track leaves a real blank gap. Omitted endings follow the next known start. Hip-hop and `100` share red ruler styling and category transitions while keeping their genre labels.
 - Compact sticky ruler stays visible above tracks. Every genre interval is clickable; selection shows whole-hour anchors and the selected start/end times, then scrolls to its tracks. All tracks scrolling highlights the visible genre section. Full scale restores five-minute desktop / ten-minute phone labels and stays enabled while scrolling. Start/end labels sit beside the highlighted interval. Estimated boundaries retain ~ and unknown endings stay explicit.
 - Tracks are numbered in plan order and grouped into continuous chapters: keep scrolling to reach the next genre section while the sticky ruler follows. Filtering preserves those plan-wide numbers. Peaks, Downloads, Ideas and genre filters show whole-plan counts.
 - Expand Genre sections for large controls with visible start times/ranges and track counts. The compact opening brings tracks closer; mobile My plans opens the list directly. Copy/edit/Find Google search/remove controls retain accessible names, and Full scale has a 44px target. Both themes keep readable status tags.
@@ -49,7 +49,7 @@ Connected builds need .env.local copied from .env.example with the project URL a
 
 Follow [setup instructions](docs/supabase-setup.md). Apply additive migrations 001/003/004/005 in their documented order; existing projects must not rerun their applied initial migrations. The user confirmed 005 succeeded. Migration [005](supabase/migrations/202610120005_track_timing.sql) validates track-first v2, retains v1 imports, prevents old-client downgrades, and exposes only the current user's genre vocabulary.
 
-Email provider/signup are enabled and confirmation is off for the selected SMTP-free setup. Email ownership is unverified. Manual administrator recovery is supported outside the app; no privileged reset key is embedded. Cloud access remains owner-scoped through RLS and restricted RPCs.
+Email provider/signup are enabled and confirmation is off for the selected SMTP-free signup setup. Email ownership at signup is unverified. The website and connected HTML accept password-recovery codes in the app. Delivery requires a compatible Supabase recovery template and sender. See the [password recovery setup](docs/supabase-setup.md#password-recovery-by-code) for the hosted prerequisites. Cloud access remains owner-scoped through RLS and restricted RPCs.
 
 On 2026-10-12 the original set was created as **Imported party — 00:30–04:00** in the signed-in user's Supabase account. After reload/open, 126 tracks, 26 sections, 42 download flags, 25 peaks and 2 ideas were verified. An own-account backup with two plans (126 tracks and an empty plan) was downloaded and validated. No private backup/session data is committed.
 

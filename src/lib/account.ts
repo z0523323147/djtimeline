@@ -1,6 +1,11 @@
 import type { PlanDocument, PlanSnapshot } from './documents';
 export interface AccountUser { id: string; email: string }
 export interface PrivatePlan { id: string; name: string; created_at: string; updated_at: string; song_count?: number }
+export interface VerifiedRecovery {
+  updatePassword(password: string): Promise<void>;
+  close(): void;
+}
+export const minimumPasswordLength = 12;
 export interface AccountService {
   localOnly?:boolean;
   cacheNamespace?:string;
@@ -11,6 +16,10 @@ export interface AccountService {
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string) => Promise<boolean>;
   signOut: () => Promise<void>;
+  recovery?: {
+    requestCode(email: string): Promise<void>;
+    verifyCode(email: string, code: string): Promise<VerifiedRecovery>;
+  };
   listPlans: (userId: string, page: number) => Promise<PrivatePlan[]>;
   createPlanDocument: (id:string,name:string,owner:string,document:PlanDocument) => Promise<PrivatePlan>;
   loadDocument: (planId: string) => Promise<PlanSnapshot>;

@@ -2,6 +2,44 @@
 
 Current authority: [current state](docs/current-state.md) and [accepted decisions](docs/decisions.md). Dated sections below retain historical evidence; obsolete manual-section/explicit-save/mail-code/annotation-lane guidance is superseded. Unverified hosted/security/native accessibility gates remain open.
 
+## E28 — Recovery, overnight track entry and genre styling
+
+Execution order and scope are in the [plan](plan.md#next-execution-slice--recovery-overnight-timing-and-genre-styling-2026-11-22). Start from the [handoff](docs/tasks/planner-improvements-handoff.md). S1–S3 are **verified locally**. S4 is **verified locally with mocked Supabase responses** and remains open for hosted delivery and account readback. See the [execution record](docs/tasks/planner-improvements.md).
+
+### E28-S1 — Keep overnight tracks in chronological order · P0
+
+- [x] Reproduce the `23:30` → `00:05` add flow with the normal editor. Check dialog day defaults, saved absolute minutes, derived sections and ruler labels/positions.
+- [x] Suggest and show the next day for a new after-midnight track in an overnight sequence. Support explicit day overrides and an end crossing midnight, including `23:55` → `00:05`.
+- [x] Add model and browser coverage for `00:00`, continued adds after midnight, deliberate earlier inserts, existing authored day offsets, reload/readback, and imported notes whose end or source clock is uncertain.
+
+Acceptance. `23:30` (day 0) and `00:05` (day 1) persist as `1410` and `1445`, appear in that order and span 35 minutes between their starts on the ruler. `00:00` appears at the crossing when space permits. Selection, sticky scrolling, real gaps and boundary labels work on phone, desktop and short views. Existing saved data retains its recorded day offsets. An incorrect day on a previously saved track can be corrected explicitly through Edit track.
+
+**Open follow-up from the user's saved-plan report.** Reproduce `4 April 2025, 23:35` → `5 April 2025, 00:00` on the affected edition and distinguish an old build, saved day assignment, fresh editor behavior and ruler rendering. Expected offsets are `1415` and `1440`, in that order, with a 25-minute interval that survives reopening. Fresh local HTML already passed. See the [fix plan](plan.md#follow-up--midnight-on-a-saved-plan-2026-11-22) and [QA instructions](docs/overnight-qa.md).
+
+### E28-S2 — Prefill the next track from the previous end · P1
+
+- [x] After S1, derive the default from the last chronological track in the full plan, regardless of selected genre, filters or insertion order. Use the explicit end and its day offset together.
+- [x] Verify empty plans, unknown or estimated endings, manual overrides, canceled draft reopen, plan switches and edit mode. Exercise the path after resolving an ambiguous imported clock.
+
+Acceptance. A last track ending `00:05 (+1 day)` opens a fresh Add track dialog at `00:05 (+1 day)`. With no explicit end, the editable current-time fallback applies. Cancel and reopen preserve deliberate draft edits. Saving a new track retains prior timing evidence and normal overlap validation and autosave behavior.
+
+### E28-S3 — Match Hip-hop styling for `100` · P1
+
+- [x] Define `100` and the existing Hip-hop spelling variants as one visual and transition category. Apply the red treatment to the ruler and large section controls, and keep the legend understandable in Dark, Light and System themes.
+- [x] Verify category behavior for entry, exit, contiguous `Hip hop` → `100`, and a gap. Check authored and imported `100` labels in sections, filters and track details.
+
+Acceptance. `100` shares Hip-hop’s red styling and transition cues and remains visibly labeled `100`. A contiguous switch within the category keeps each genre section selectable and creates no category exit/re-entry. Peaks retain their own cue. Genre names and selection state remain readable without relying on color.
+
+### E28-S4 — Recover a Supabase account by email · P0
+
+- [x] Implement recovery-code request, verification and new-password UI on the website and connected HTML with documented sender/template setup. Track hosted configuration under E15-S2-T2.
+- [x] Test valid, invalid, expired and used codes, retry/rate-limit and network behavior, password validation, cancellation and account switching. Ensure request responses avoid confirming whether an email is registered and only the validated recovery account can receive the new password.
+- [ ] With authorized Supabase settings and a disposable account, verify receipt, reset, failure of the old password, successful sign-in with the new password and restoration of the same private plans. Repeat on each supported connected surface. Verify the local-only edition remains usable without Auth or network.
+
+The cause of the reported hosted failure remains unknown. Record the request, delivery, verification or password-update stage when sanitized provider evidence is available.
+
+Acceptance. The recovery form works through the supported website and direct-file connected flows. Invalid or failed attempts leave a usable retry path and preserve account isolation. Delivery to ordinary users requires an eligible mail configuration. Record app verification and real mail verification independently, and keep the hosted story open when SMTP, templates or access remain unavailable. [Supabase SMTP requirements](https://supabase.com/docs/guides/auth/auth-smtp).
+
 ## Engineering workflow queue — 2026-10-26
 
 - E22-S6 · P1 · Implemented locally: UI-review corrections, continuous chapter scrolling, plan-order track numbers and whole-plan filter counts. Evidence/check results: [task record](docs/tasks/ui-ux-fixes.md). Includes direct mobile plan navigation, timed expandable genre controls, theme-aware tags, 44px scale reset and visible Find search. Hosted/native release acceptance remains open.
@@ -48,7 +86,7 @@ Scope reconciliation:
 - E13-S1 remains the save/revision contract; E19 adds automatic scheduling and durable cache rather than another repository. E13-S3 structured recovery is delivered with E21-S2.
 - E11-S2 remains the ownership/list/open contract; E17 adds empty-first shell and persistent navigation. E11-S3 source import is fulfilled with E21-S1; E3-S1 remains optional corrected text export with explicit loss reporting.
 - E8-S1 visual tokens are delivered with E20-S2. E9's completed macro/navigation behavior is preserved; five-minute ruler is a new acceptance requirement.
-- E15-S2-T2 mail delivery/recovery is superseded for the selected initial release by manual administrator recovery without SMTP. Unverified email ownership remains a stated limitation; E15-S3 hosting is conditional future scope, not a downloadable-release blocker.
+- E15-S2-T2 remains open for configuration and hosted verification of the E28 recovery-code flow. The initial login setup used manual administrator recovery without SMTP. Signup email ownership remains unverified. E15-S3 hosting is conditional future scope.
 
 ## E16 — Track timing model and derived sections · P0 · Todo
 

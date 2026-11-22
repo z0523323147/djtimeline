@@ -4,8 +4,9 @@
   import {validateBackup,downloadBackup,type BackupPlan} from '../lib/backups';
   import {readCachedPlan,cacheKey,reconnectPlans} from '../lib/plan-sync';
   import CloudPlanWorkspace from './CloudPlanWorkspace.svelte';
+  import PasswordRecovery from '../components/PasswordRecovery.svelte';
   import { onMount, tick } from 'svelte';
-  import { accountError, type AccountService, type AccountUser, type PrivatePlan } from '../lib/account';
+  import { accountError, minimumPasswordLength, type AccountService, type AccountUser, type PrivatePlan } from '../lib/account';
   export let initialDocument:PlanDocument|undefined=undefined;
   export let onImported:()=>void=()=>{};
   export let service: AccountService;
@@ -24,6 +25,17 @@
   let checking = true, busy = false, loading = false;
   let persistentSession = service.persistentSession;
   let email = '', password = '', signup = false, error = '', status = '';
+  let recovering = false;
+  let emailInput: HTMLInputElement;
+  async function enterRecovery() {
+    password = ''; error = ''; status = ''; recovering = true;
+    await tick(); document.getElementById('recovery-email')?.focus();
+  }
+  async function exitRecovery(address:string, changed:boolean) {
+    email = address; recovering = false;
+    if (changed) status = 'Password changed. Sign in with your new password.';
+    await tick(); emailInput?.focus();
+  }
   let plans: PrivatePlan[] = [], page = 0, name = '';
   let operationId: string | null = null, operationName = '';
   let generation = 0, request = 0, alive = true;
@@ -42,7 +54,7 @@
     checking = false; persistentSession = service.persistentSession;
     if (next?.id === user?.id) { user = next; onUser(next); return; }
     generation++; request++; importDialog?.close();importText='';preview=null;importIds=[];importedIds=new Set();opened=null;dirtyPlan=false;genres=[]; user = next; plans = []; page = 0; name = ''; operationId = null;
-    busy = false; loading = false; password = ''; email = ''; error = ''; status = ''; signup = false;
+    busy = false; loading = false; password = ''; email = ''; error = ''; status = ''; signup = false; recovering = false;
     onUser(next);
     if(next){try{const saved=JSON.parse(localStorage.getItem(metadataKey(next.id)+'-genres')??'[]');if(Array.isArray(saved))genres=saved.filter(g=>typeof g==='string');}catch{}void loadPlans();}
   }
@@ -131,16 +143,18 @@
       {:else}<div class="plan-empty"><h2>{plans.length?'Choose a plan':'Start your party plan'}</h2><p>Your timeline and tracks appear here.</p><div class="empty-actions">{#if plans.length}<button onclick={()=>revealPlans()}>Choose a plan</button>{/if}<button class="primary" onclick={()=>revealPlans(true)}>New plan</button><button onclick={()=>beginImport()}>Import notes</button></div></div>{/if}
      </div>
     </div>
+  {:else if recovering && service.recovery}
+    <PasswordRecovery recovery={service.recovery} {email} onExit={exitRecovery}/>
   {:else}
     <h2 id="account-title" tabindex="-1">Your own party space</h2>
     <p class="account-subtitle">Sign in or create an account with your email. Your club plans belong to you.</p>
       <form class="account-form" onsubmit={e => { e.preventDefault(); void authenticate(); }}>
-        <label for="account-email">Email address</label><input id="account-email" type="email" autocomplete="email" bind:value={email} disabled={busy} required maxlength="254" placeholder="you@example.com" />
-        <label for="account-password">Password</label><input id="account-password" type="password" autocomplete={signup ? 'new-password' : 'current-password'} bind:value={password} disabled={busy} required minlength={signup ? 12 : undefined} aria-describedby={signup ? 'password-hint' : undefined} />
-        {#if signup}<p id="password-hint" class="account-subtitle">Use at least 12 characters and follow the project’s password requirements.</p>{/if}
+        <label for="account-email">Email address</label><input id="account-email" bind:this={emailInput} type="email" autocomplete="email" bind:value={email} disabled={busy} required maxlength="254" placeholder="you@example.com" />
+        <label for="account-password">Password</label><input id="account-password" type="password" autocomplete={signup ? 'new-password' : 'current-password'} bind:value={password} disabled={busy} required minlength={signup ? minimumPasswordLength : undefined} aria-describedby={signup ? 'password-hint' : undefined} />
+        {#if signup}<p id="password-hint" class="account-subtitle">Use at least {minimumPasswordLength} characters and follow the project’s password requirements.</p>{/if}
         <button disabled={busy} type="submit">{busy ? (signup ? 'Creating account…' : 'Signing in…') : (signup ? 'Create account' : 'Sign in')}</button>
       </form>
-      <div class="account-secondary"><button disabled={busy} onclick={() => { signup = !signup; password = ''; status = ''; error = ''; }}>{signup ? 'Already have an account? Sign in' : 'New here? Create account'}</button></div>
+      <div class="account-secondary"><button disabled={busy} onclick={() => { signup = !signup; password = ''; status = ''; error = ''; }}>{signup ? 'Already have an account? Sign in' : 'New here? Create account'}</button>{#if !signup && service.recovery}<button disabled={busy} onclick={enterRecovery}>Forgot password?</button>{/if}</div>
   {/if}
   {#if error}<p class="account-error" role="alert">{error}</p>{#if user}<button disabled={loading} onclick={loadPlans}>Retry loading plans</button>{/if}{/if}
   {#if status}<p class="account-status" role="status">{status}</p>{/if}

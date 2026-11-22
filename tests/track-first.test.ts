@@ -1,5 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {blankDocument,putTrack,documentModel,documentFromNotes,validateDocument} from '../src/lib/documents.ts';
+import {alignNoteClock,blankDocument,putTrack,documentModel,documentFromNotes,newTrackTiming,suggestedStartDay,validateDocument} from '../src/lib/documents.ts';
+import {color,hipChanges,overviewRuns} from '../src/lib/timeline.ts';
 import {PlanSync,readCachedPlan,cacheKey} from '../src/lib/plan-sync.ts';
 import {validateBackup} from '../src/lib/backups.ts';
 import type {AccountService} from '../src/lib/account.ts';
@@ -17,6 +18,38 @@ test('overnight, retrospective insert and uncertain imported source retain evide
  const model=documentModel(doc);assert.deepEqual(model.tracks.map(t=>t.start),[1430,1438,1443]);assert.equal(model.tracks[2].time,'00:03');assert.equal(model.sections.length,2);
  const imported=documentFromNotes('1:00\n(House)\nA\n(Hip hop)\nB\n1:10\nC');const original=documentModel(imported).tracks[1];
  const updated=putTrack(imported,input('Extra','Edm',100));const track=documentModel(updated).tracks.find(t=>t.title==='B')!;assert.equal(track.exact,false);assert.equal(track.boundStart,original.boundStart);assert.equal(track.boundEnd,original.boundEnd);assert.ok(updated.events.some(e=>e.kind==='time'));
+});
+test('fresh timing uses the last chronological explicit end and the clock fallback respects midnight', () => {
+ const now = new Date(2026,10,22,0,18);
+ let doc = blankDocument();
+ assert.deepEqual(newTrackTiming(documentModel(doc),now), {start:'00:18',day:0,reference:undefined});
+ doc=putTrack(doc,input('Crossing','Hip hop',1435,1445));
+ doc=putTrack(doc,input('Earlier insert','House',120,180));
+ assert.deepEqual(newTrackTiming(documentModel(doc),now), {start:'00:05',day:1,reference:1445});
+ for(const time of ['00:00','00:05','00:12'])assert.equal(suggestedStartDay(time,1435),1);
+ assert.equal(suggestedStartDay('23:30',1445),0);
+ doc=putTrack(doc,input('Continued','100',1445));
+ assert.deepEqual(newTrackTiming(documentModel(doc),now), {start:'00:18',day:1,reference:1445});
+ const notes = documentFromNotes('11:55\n(House)\nA\n12:05\nB\nC');
+ const aligned = alignNoteClock(notes,true);
+ assert.deepEqual(newTrackTiming(documentModel(aligned),now), {start:'00:18',day:1,reference:1445});
+ assert.equal(documentModel(aligned).tracks.at(-1)?.explicitEnd,undefined);
+ assert.equal(aligned.events[0].originalValue,'11:55');
+});
+test('100 shares the red category across contiguous boundaries and re-enters after a gap', () => {
+ let doc=putTrack(blankDocument(),input('Hip','Hip hop',60,65));
+ doc=putTrack(doc,input('Hundred','100',65,70));
+ doc=putTrack(doc,input('Again','100',74,80));
+ doc=putTrack(doc,input('Other','House',80));
+ const model=documentModel(doc);
+ assert.deepEqual(model.sections.map(section=>section.genre),['Hip hop','100','100','House']);
+ assert.equal(color('100'),color('HIP-HOP'));
+ assert.notEqual(color('1 00'),color('100'));
+ assert.deepEqual(overviewRuns(model).map(({start,end})=>[start,end]),[[60,70],[74,80]]);
+ assert.deepEqual(hipChanges(model).map(({label})=>label),['In 01:00','Out 01:10','In 01:14','Out 01:20']);
+ const imported=documentModel(documentFromNotes('1:00\n(Hip hop)\nA\n1:10\n(100)\nB\n1:20\n(House)\nC'));
+ assert.equal(imported.tracks[1].genre,'100');
+ assert.deepEqual(hipChanges(imported).map(({label})=>label),['In 01:00','Out 01:20']);
 });
 test('backup strips forged ownership and rejects invalid or secret-shaped content',()=>{
  const b=validateBackup({format:'party-map',version:1,token:'secret',plans:[{name:'Party',owner_id:'foreign',document:putTrack(blankDocument(),input('Track','House',60))}]});

@@ -1,19 +1,22 @@
 import {formatTime} from './documents.ts';
 import type { Model, Section, Track } from './parser.ts';
 export const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
-export const isHip = (genre: string) => normalize(genre).replace(/[-\s]/g,'') === 'hiphop';
-export const color = (genre: string) => isHip(genre) ? 'var(--hip)' : 'var(--cyan)';
+export function isHipCategory(genre: string) {
+  const label = normalize(genre);
+  return label === '100' || label.replace(/[-\s]/g, '') === 'hiphop';
+}
+export const color = (genre: string) => isHipCategory(genre) ? 'var(--hip)' : 'var(--cyan)';
 
 /** Source boundaries, never estimated track positions, supply switch wording. */
 export function hipChanges(model: Model) {
  const changes:{section:Section;entering:boolean;label:string}[]=[];
  function exit(section:Section,minute:number){const marker={...section,start:minute,end:minute,exact:true,boundStart:minute,boundEnd:minute};changes.push({section:marker,entering:false,label:'Out '+((section.tracks[0]?.authored||section.tracks[0]?.clock24)?formatTime(minute):fullClock(minute))});}
  model.sections.forEach((section,i)=>{
-  const previous=model.sections[i-1],before=previous&&isHip(previous.genre),after=isHip(section.genre),gap=previous&&previous.end<section.start;
+  const previous=model.sections[i-1],before=previous&&isHipCategory(previous.genre),after=isHipCategory(section.genre),gap=previous&&previous.end<section.start;
   if(before&&(!after||gap)){if(gap)exit(previous,previous.end);else changes.push({section,entering:false,label:'Out '+changeTime(section)});}
   if(after&&(!before||gap))changes.push({section,entering:true,label:'In '+changeTime(section)});
  });
- const last=model.sections.at(-1);if(last&&isHip(last.genre)&&last.tracks.at(-1)?.explicitEnd!==undefined)exit(last,last.end);
+ const last=model.sections.at(-1);if(last&&isHipCategory(last.genre)&&last.tracks.at(-1)?.explicitEnd!==undefined)exit(last,last.end);
  return changes;
 }
 
@@ -44,7 +47,7 @@ export function overviewRuns(model: Model) {
   for (const section of model.sections) {
     if (section.end <= section.start) continue;
     const last = runs.at(-1);
-    if (last && last.end === section.start && isHip(last.genre) === isHip(section.genre)) last.end = section.end;
+    if (last && last.end === section.start && isHipCategory(last.genre) === isHipCategory(section.genre)) last.end = section.end;
     else runs.push({ start: section.start, end: section.end, genre: section.genre });
   }
   return runs;

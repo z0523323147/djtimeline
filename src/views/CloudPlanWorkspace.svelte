@@ -9,7 +9,7 @@
   import TrackDialog from '../components/TrackDialog.svelte';
   import {planSync} from '../lib/plan-sync';
   import {downloadBackup} from '../lib/backups';
-  import {putTrack,eventForTrack,alignNoteClock,formatTime} from '../lib/documents';
+  import {putTrack,eventForTrack,alignNoteClock,formatTime,newTrackTiming} from '../lib/documents';
   import type { Track } from '../lib/parser';
   import PartyPage from './PartyPage.svelte';
   import TracksPage from './TracksPage.svelte';
@@ -48,6 +48,13 @@
   onMount(()=>{alive=true;const stop=sync.subscribe(refreshSync);void load();const refresh=()=>void sync.refresh();const poll=setInterval(refresh,15000);window.addEventListener('focus',refresh);const guard=(e:BeforeUnloadEvent)=>{if(dirty&&!storageAvailable){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',guard);return()=>{clearInterval(poll);window.removeEventListener('focus',refresh);alive=false;stop();window.removeEventListener('beforeunload',guard);onDirty(false);};});
   async function saveDocument(){await sync.flush();refreshSync();}
   function saveTrack(input:Parameters<typeof putTrack>[1]){const next=putTrack(document,input);commit(next);const track=documentModel(next).tracks.find(t=>t.uid===(input.uid??next.events.at(-1)?.uid));selected=track?.sectionId??0;allTracks=false;filters=emptyFilters();}
+  function addTrack(current = model) { void trackDialog.add(newTrackTiming(current, new Date())); }
+  function chooseNoteClock(afternoon:boolean) {
+    const aligned = alignNoteClock(document, afternoon);
+    commit(aligned);
+    clockDialog.close();
+    addTrack(documentModel(aligned));
+  }
   function findEvent(id:number){const track=model.tracks.find(t=>t.id===id);return track?eventForTrack(document,track):undefined;}
   function correct(id:number,value:string) {
     const event=findEvent(id);if(!event)return;
@@ -87,7 +94,7 @@
 
 </script>
 <section class="cloud-plan" aria-labelledby="cloud-plan-title">
-  <div class="plan-toolbar"><div><h2 id="cloud-plan-title" dir="auto">{plan.name}</h2><p role="status">{status}</p></div><div class="header-actions"><button onclick={onBack}>My plans</button>{#if dirty && error}<button disabled={saving || conflict || loading} onclick={saveDocument}>{saving?'Saving…':'Retry save'}</button>{/if}<button class="add-track-button" disabled={loading||!sync.state} onclick={()=>{if(document.events.some(e=>e.kind==='time')&&!model.clock24)clockDialog.showModal();else trackDialog.open();}}>+ Add track</button><details class="plan-actions" bind:open={menuOpen}><summary aria-label="More plan actions">More</summary><div><button onclick={()=>{menuOpen=false;renaming=!renaming;}} disabled={loading || saving}>Rename plan</button><button disabled={loading || dirty || saving} onclick={()=>{menuOpen=false;importText='';importDoc=null;importError='';importNew=true;importName=plan.name+' imported';importDialog?.showModal();}}>Import notes</button><button onclick={exportDraft} disabled={loading}>Export plan</button></div></details></div></div>
+  <div class="plan-toolbar"><div><h2 id="cloud-plan-title" dir="auto">{plan.name}</h2><p role="status">{status}</p></div><div class="header-actions"><button onclick={onBack}>My plans</button>{#if dirty && error}<button disabled={saving || conflict || loading} onclick={saveDocument}>{saving?'Saving…':'Retry save'}</button>{/if}<button class="add-track-button" disabled={loading||!sync.state} onclick={()=>{if(document.events.some(e=>e.kind==='time')&&!model.clock24)clockDialog.showModal();else addTrack();}}>+ Add track</button><details class="plan-actions" bind:open={menuOpen}><summary aria-label="More plan actions">More</summary><div><button onclick={()=>{menuOpen=false;renaming=!renaming;}} disabled={loading || saving}>Rename plan</button><button disabled={loading || dirty || saving} onclick={()=>{menuOpen=false;importText='';importDoc=null;importError='';importNew=true;importName=plan.name+' imported';importDialog?.showModal();}}>Import notes</button><button onclick={exportDraft} disabled={loading}>Export plan</button></div></details></div></div>
   {#if renaming}<form class="new-plan-form" onsubmit={e=>{e.preventDefault();void rename();}}><div><label for="rename-name">Plan name</label><input id="rename-name" bind:value={renameName} maxlength="120" required dir="auto"/></div><button type="submit" disabled={saving}>Save name</button><button type="button" onclick={()=>renaming=false}>Cancel</button></form>{/if}
   {#if undoImport}<button onclick={()=>{if(undoImport){commit({...undoImport,version:document.version===2?2:undoImport.version});undoImport=null;}}}>Undo import replacement</button>{/if}
   {#if undo}<button onclick={undoRemoval}>Undo track removal</button>{/if}
@@ -100,7 +107,7 @@
     {#if model.tracks.length}<PartyPage {model} {selected} focused={rulerFocused} highlighted={rulerSelection} resetScale={toggleScale} {select}/>{/if}
     <TracksPage {navigationToken} onSectionVisible={followSection} {model} {selected} {allTracks} showAll={()=>{allTracks=true;filters=emptyFilters();}} bind:filters {storageAvailable} emptyHint="Add your first track or import notes" {select} save={correct} {updateFlags} {removeSong} {copy} editTrack={t=>trackDialog.open(findEvent(t.id),{genre:t.genre,peak:t.isBanger})} bind:heading/>
   {:else}<button onclick={()=>load()}>Retry opening plan</button>{/if}
-  <dialog bind:this={clockDialog} aria-labelledby="clock-choice-title"><h2 id="clock-choice-title">Match your note times</h2><p>Choose when the first recorded time means. This aligns your notes with new track times.</p><div class="dialog-actions"><button onclick={()=>clockDialog.close()}>Cancel</button><button onclick={()=>{commit(alignNoteClock(document,false));clockDialog.close();trackDialog.open();}}>{formatTime((model.blocks.find(b=>b.time!=='Unscheduled')?.start??0)%720)} · night / morning</button><button onclick={()=>{commit(alignNoteClock(document,true));clockDialog.close();trackDialog.open();}}>{formatTime((model.blocks.find(b=>b.time!=='Unscheduled')?.start??0)%720+720)} · afternoon / evening</button></div></dialog>
+  <dialog bind:this={clockDialog} aria-labelledby="clock-choice-title"><h2 id="clock-choice-title">Match your note times</h2><p>Choose when the first recorded time means. This aligns your notes with new track times.</p><div class="dialog-actions"><button onclick={()=>clockDialog.close()}>Cancel</button><button onclick={()=>chooseNoteClock(false)}>{formatTime((model.blocks.find(b=>b.time!=='Unscheduled')?.start??0)%720)} · night / morning</button><button onclick={()=>chooseNoteClock(true)}>{formatTime((model.blocks.find(b=>b.time!=='Unscheduled')?.start??0)%720+720)} · afternoon / evening</button></div></dialog>
   <BackToTimeline/>
   <TrackDialog draftKey={'party-map-track-draft-'+(service.cacheNamespace??'default')+'-'+user.id+'-'+plan.id} bind:this={trackDialog} genres={[...knownGenres,...model.tracks.map(t=>t.genre)]} onSave={saveTrack}/>
   <dialog bind:this={importDialog} aria-labelledby="cloud-import-title">

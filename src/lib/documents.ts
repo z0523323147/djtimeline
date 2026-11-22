@@ -63,8 +63,22 @@ export function documentModel(doc: PlanDocument): Model {
   const blocks=tracks.map((t,i)=>{t.blockId=i;return {id:i,time:t.time,start:t.start,end:t.end,tracks:[t]};});
   return {tracks,sections,blocks,clock24:legacy.clock24||tracks.every(t=>t.authored)};
 }
-export function formatTime(minute:number){return String(Math.floor(minute/60)%24).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');}
+export function formatTime(minute:number){return String(Math.floor(minute/60)%24).padStart(2,'0')+':'+String(Math.floor(minute)%60).padStart(2,'0');}
 export function clockMinute(value:string,day=0){if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value))throw new Error('Enter a time as HH:mm.');const [h,m]=value.split(':').map(Number);return h*60+m+day*1440;}
+
+export function suggestedStartDay(time: string, reference: number | undefined) {
+  if (reference === undefined || !time) return 0;
+  // Use the nearest occurrence of this clock time. DJs can override the day for longer jumps.
+  return Math.max(0, Math.min(7, Math.round((reference - clockMinute(time)) / 1440)));
+}
+
+export function newTrackTiming(model: Model, now: Date) {
+  const last = model.tracks.at(-1);
+  const explicitEnd = last?.explicitEnd;
+  const reference = explicitEnd ?? (last && last.time !== 'Unscheduled' ? last.boundStart : undefined);
+  const start = formatTime(explicitEnd ?? (now.getHours() * 60 + now.getMinutes()));
+  return { start, day: suggestedStartDay(start, reference), reference };
+}
 export function eventForTrack(doc:PlanDocument,track:Track){return doc.events.find(e=>e.uid===track.uid);}
 export function putTrack(doc:PlanDocument,input:{uid?:string;title:string;genre:string;start?:number;end?:number;peak:boolean;download:boolean;idea:boolean}):PlanDocument{
   if(input.start===undefined&&!input.uid)throw new Error('Enter a start time.');
