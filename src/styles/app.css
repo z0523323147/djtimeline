@@ -234,3 +234,8 @@ dialog .dialog-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex
  .toggles{gap:6px}
  .toggles button{padding-inline:8px}
 }
+.genre-field button{display:flex;align-items:center;gap:8px}.genre-field .dot{width:9px;height:9px}.genre-group-label{color:var(--muted);font-size:12px;padding:6px 10px 2px}.genre-group-label:not(:first-child){border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
+.genre-colors-dialog{width:min(560px,calc(100% - 24px))}.genre-colors-dialog h2{margin:0}.color-groups{list-style:none;margin:0;padding:0}.color-group{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.color-group:first-child{border-top:0}
+.color-swatch{width:18px;height:18px;border-radius:5px;background:var(--color);flex:none;margin-top:3px}.color-body{flex:1;min-width:0}.color-body h3{font-size:15px;font-weight:600;margin:0 0 6px}.color-note{color:var(--muted);font-weight:400;font-size:12px}
+.color-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.genre-chip{display:inline-flex;align-items:center;gap:2px;background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:0 2px 0 12px;min-height:36px}.genre-chip button{border:0;background:transparent;min-width:36px;min-height:36px;padding:0;font-size:18px;color:var(--muted)}.genre-chip button:hover{color:var(--text)}
+.add-chip{border-style:dashed;border-radius:999px;min-height:36px;padding:0 14px}.add-genre{display:flex;gap:6px;flex:1;min-width:200px}.add-genre input{flex:1;min-width:0;background:var(--bg)}

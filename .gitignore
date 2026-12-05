@@ -13,3 +13,7 @@ test-results/
 
 # Local sanitized workflow evidence; never part of app artifacts.
 .workflow-evidence/
+
+# Private rekordbox library (never commit)
+docs/master.db
+docs/*.xml

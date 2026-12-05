@@ -7,6 +7,7 @@
   import { copyTitle } from '../lib/clipboard';
   import BackToTimeline from '../components/BackToTimeline.svelte';
   import TrackDialog from '../components/TrackDialog.svelte';
+  import GenreColorsDialog from '../components/GenreColorsDialog.svelte';
   import {planSync} from '../lib/plan-sync';
   import {downloadBackup} from '../lib/backups';
   import {putTrack,eventForTrack,alignNoteClock,formatTime,newTrackTiming} from '../lib/documents';
@@ -36,7 +37,7 @@
   let undoImport:PlanDocument|null=null;
   let undo:{event:PlanEvent;previous:string|null;next:string|null}|null=null;
   let menuOpen=false, renaming=false, renameName=plan.name;
-  let trackDialog:TrackDialog;let clockDialog:HTMLDialogElement;
+  let trackDialog:TrackDialog;let colorsDialog:GenreColorsDialog;let clockDialog:HTMLDialogElement;
   const sync=planSync(service,user,plan.id);
   let genre = '', time = '', title = '', destination = '', peak = false, download = false, idea = false;
   const draftKey = `party-map-draft-${user.id}-${plan.id}`;
@@ -94,7 +95,7 @@
 
 </script>
 <section class="cloud-plan" aria-labelledby="cloud-plan-title">
-  <div class="plan-toolbar"><div><h2 id="cloud-plan-title" dir="auto">{plan.name}</h2><p role="status">{status}</p></div><div class="header-actions"><button onclick={onBack}>My plans</button>{#if dirty && error}<button disabled={saving || conflict || loading} onclick={saveDocument}>{saving?'Saving…':'Retry save'}</button>{/if}<button class="add-track-button" disabled={loading||!sync.state} onclick={()=>{if(document.events.some(e=>e.kind==='time')&&!model.clock24)clockDialog.showModal();else addTrack();}}>+ Add track</button><details class="plan-actions" bind:open={menuOpen}><summary aria-label="More plan actions">More</summary><div><button onclick={()=>{menuOpen=false;renaming=!renaming;}} disabled={loading || saving}>Rename plan</button><button disabled={loading || dirty || saving} onclick={()=>{menuOpen=false;importText='';importDoc=null;importError='';importNew=true;importName=plan.name+' imported';importDialog?.showModal();}}>Import notes</button><button onclick={exportDraft} disabled={loading}>Export plan</button></div></details></div></div>
+  <div class="plan-toolbar"><div><h2 id="cloud-plan-title" dir="auto">{plan.name}</h2><p role="status">{status}</p></div><div class="header-actions"><button onclick={onBack}>My plans</button>{#if dirty && error}<button disabled={saving || conflict || loading} onclick={saveDocument}>{saving?'Saving…':'Retry save'}</button>{/if}<button class="add-track-button" disabled={loading||!sync.state} onclick={()=>{if(document.events.some(e=>e.kind==='time')&&!model.clock24)clockDialog.showModal();else addTrack();}}>+ Add track</button><details class="plan-actions" bind:open={menuOpen}><summary aria-label="More plan actions">More</summary><div><button onclick={()=>{menuOpen=false;renaming=!renaming;}} disabled={loading || saving}>Rename plan</button><button disabled={loading || dirty || saving} onclick={()=>{menuOpen=false;importText='';importDoc=null;importError='';importNew=true;importName=plan.name+' imported';importDialog?.showModal();}}>Import notes</button><button onclick={exportDraft} disabled={loading}>Export plan</button><button onclick={()=>{menuOpen=false;colorsDialog.open();}}>Genre colors</button></div></details></div></div>
   {#if renaming}<form class="new-plan-form" onsubmit={e=>{e.preventDefault();void rename();}}><div><label for="rename-name">Plan name</label><input id="rename-name" bind:value={renameName} maxlength="120" required dir="auto"/></div><button type="submit" disabled={saving}>Save name</button><button type="button" onclick={()=>renaming=false}>Cancel</button></form>{/if}
   {#if undoImport}<button onclick={()=>{if(undoImport){commit({...undoImport,version:document.version===2?2:undoImport.version});undoImport=null;}}}>Undo import replacement</button>{/if}
   {#if undo}<button onclick={undoRemoval}>Undo track removal</button>{/if}
@@ -109,7 +110,8 @@
   {:else}<button onclick={()=>load()}>Retry opening plan</button>{/if}
   <dialog bind:this={clockDialog} aria-labelledby="clock-choice-title"><h2 id="clock-choice-title">Match your note times</h2><p>Choose when the first recorded time means. This aligns your notes with new track times.</p><div class="dialog-actions"><button onclick={()=>clockDialog.close()}>Cancel</button><button onclick={()=>chooseNoteClock(false)}>{formatTime((model.blocks.find(b=>b.time!=='Unscheduled')?.start??0)%720)} · night / morning</button><button onclick={()=>chooseNoteClock(true)}>{formatTime((model.blocks.find(b=>b.time!=='Unscheduled')?.start??0)%720+720)} · afternoon / evening</button></div></dialog>
   <BackToTimeline/>
-  <TrackDialog draftKey={'party-map-track-draft-'+(service.cacheNamespace??'default')+'-'+user.id+'-'+plan.id} bind:this={trackDialog} genres={[...knownGenres,...model.tracks.map(t=>t.genre)]} onSave={saveTrack}/>
+  <TrackDialog draftKey={'party-map-track-draft-'+(service.cacheNamespace??'default')+'-'+user.id+'-'+plan.id} bind:this={trackDialog} planGenres={model.tracks.map(t=>t.genre)} genres={knownGenres} onSave={saveTrack}/>
+  <GenreColorsDialog bind:this={colorsDialog} genres={[...model.tracks.map(t=>t.genre),...knownGenres]}/>
   <dialog bind:this={importDialog} aria-labelledby="cloud-import-title">
     <h2 id="cloud-import-title">Import notes into your account</h2>
     <label for="cloud-import-text">Set notes</label><textarea id="cloud-import-text" bind:value={importText} oninput={()=>{importDoc=null;importId=null;}}></textarea>

@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "party-map-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve-site.mjs"],
+      "port": 4180,
+      "url": "http://127.0.0.1:4180"
+    }
+  ]
+}

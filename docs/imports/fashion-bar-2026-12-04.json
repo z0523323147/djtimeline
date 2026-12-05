@@ -1,0 +1,614 @@
+{
+  "format": "party-map",
+  "version": 1,
+  "plans": [
+    {
+      "name": "Fashion bar — 4.12.26 23:00–00:20",
+      "document": {
+        "version": 2,
+        "events": [
+          {
+            "uid": "f124bb63-7c28-4dcb-ae16-e477f604e088",
+            "kind": "song",
+            "title": "Gyal You Party Animal – Charly Black",
+            "originalTitle": "Gyal You Party Animal – Charly Black",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1380,
+              "genre": "Dancehall",
+              "end": 1382
+            }
+          },
+          {
+            "uid": "961a0622-28ab-42e7-add4-c42f8136a080",
+            "kind": "song",
+            "title": "Ламбада – T-Fest & Скриптонит (djGraff ext mix)",
+            "originalTitle": "Ламбада – T-Fest & Скриптонит (djGraff ext mix)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1382,
+              "genre": "Hip hop",
+              "end": 1384
+            }
+          },
+          {
+            "uid": "d4888558-6bf5-4ed0-a928-03110ed582af",
+            "kind": "song",
+            "title": "Temperature – Sean Paul",
+            "originalTitle": "Temperature – Sean Paul",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1384,
+              "genre": "Dancehall",
+              "end": 1386
+            }
+          },
+          {
+            "uid": "ecb9c346-c07c-4312-8da0-ad3f91e3dc06",
+            "kind": "song",
+            "title": "I am a russian",
+            "originalTitle": "I am a russian",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1386,
+              "genre": "Russian pop",
+              "end": 1388
+            }
+          },
+          {
+            "uid": "488cc4ef-62d3-4b83-8b13-40d157564beb",
+            "kind": "song",
+            "title": "Не виновен – Icegergert",
+            "originalTitle": "Не виновен – Icegergert",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1388,
+              "genre": "Hip hop",
+              "end": 1390
+            }
+          },
+          {
+            "uid": "808c386b-b0f6-4bfb-99d9-36827263e9a8",
+            "kind": "song",
+            "title": "Gimme That – Chris Brown",
+            "originalTitle": "Gimme That – Chris Brown",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1390,
+              "genre": "Hip hop",
+              "end": 1392
+            }
+          },
+          {
+            "uid": "544f3ddb-1967-404a-ad90-6b3b79bc852a",
+            "kind": "song",
+            "title": "Имя 505 – Время и Стекло (Sandslash & Bure Remix)",
+            "originalTitle": "Имя 505 – Время и Стекло (Sandslash & Bure Remix)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1392,
+              "genre": "Russian pop",
+              "end": 1394
+            }
+          },
+          {
+            "uid": "000b386c-9f7f-4fdd-896d-4189e496dc52",
+            "kind": "song",
+            "title": "אושר כהן – אל תעשי לו צרות (Omer Maman Mash)",
+            "originalTitle": "אושר כהן – אל תעשי לו צרות (Omer Maman Mash)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1394,
+              "genre": "Mizrahi",
+              "end": 1396
+            }
+          },
+          {
+            "uid": "9dca2ed2-2c73-4a60-80e4-895a83bffcbf",
+            "kind": "song",
+            "title": "I Don't Care x Pop Up The Jam",
+            "originalTitle": "I Don't Care x Pop Up The Jam",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1396,
+              "genre": "House",
+              "end": 1398
+            }
+          },
+          {
+            "uid": "ba263f84-260b-42c3-bdf6-d3ff08dbb6cf",
+            "kind": "song",
+            "title": "Тамада – Miyagi & Эндшпиль (Kolya Funk Remix)",
+            "originalTitle": "Тамада – Miyagi & Эндшпиль (Kolya Funk Remix)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1398,
+              "genre": "House",
+              "end": 1400
+            }
+          },
+          {
+            "uid": "b5dc1cdf-09d8-4ebb-9568-1a0d7f524cc2",
+            "kind": "song",
+            "title": "С Новым годом – Руки Вверх",
+            "originalTitle": "С Новым годом – Руки Вверх",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1400,
+              "genre": "Russian pop",
+              "end": 1402
+            }
+          },
+          {
+            "uid": "04df40bb-d919-4b6c-98ab-a595d810f00a",
+            "kind": "song",
+            "title": "Ninao – Gims",
+            "originalTitle": "Ninao – Gims",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1402,
+              "genre": "Pop",
+              "end": 1404
+            }
+          },
+          {
+            "uid": "ad1e1fa3-f14a-4fc1-b6d5-d7699e398112",
+            "kind": "song",
+            "title": "Катя – Бис (Kir4A Remix)",
+            "originalTitle": "Катя – Бис (Kir4A Remix)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1404,
+              "genre": "Russian pop",
+              "end": 1406
+            }
+          },
+          {
+            "uid": "80001a25-ac5d-4a83-80e7-32259c57d0f4",
+            "kind": "song",
+            "title": "Руками ногами – Бьянка (Vova Baggage Remix)",
+            "originalTitle": "Руками ногами – Бьянка (Vova Baggage Remix)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1406,
+              "genre": "Russian pop",
+              "end": 1408
+            }
+          },
+          {
+            "uid": "deac128b-6efb-4de6-a36a-72ba3b820109",
+            "kind": "song",
+            "title": "Work",
+            "originalTitle": "Work",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1408,
+              "genre": "House",
+              "end": 1410
+            }
+          },
+          {
+            "uid": "5322337d-127e-40c6-bece-d7179015d3cf",
+            "kind": "song",
+            "title": "День и ночь – Мот",
+            "originalTitle": "День и ночь – Мот",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1410,
+              "genre": "Russian pop",
+              "end": 1412
+            }
+          },
+          {
+            "uid": "d0f90556-fd89-456f-b021-3455b917b534",
+            "kind": "song",
+            "title": "Наступит ночь",
+            "originalTitle": "Наступит ночь",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1412,
+              "genre": "Russian pop",
+              "end": 1414
+            }
+          },
+          {
+            "uid": "441413e5-9bf4-4dff-b9ff-fc962dce33d2",
+            "kind": "song",
+            "title": "На Титанике (Не надо паники) – Лолита & Instasamka",
+            "originalTitle": "На Титанике (Не надо паники) – Лолита & Instasamka",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1414,
+              "genre": "Russian pop",
+              "end": 1416
+            }
+          },
+          {
+            "uid": "be3b5b62-23b8-4a1a-bbc8-077e97e4c93e",
+            "kind": "song",
+            "title": "איתי לוי – מערב ראשון",
+            "originalTitle": "איתי לוי – מערב ראשון",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1416,
+              "genre": "Mizrahi",
+              "end": 1418
+            }
+          },
+          {
+            "uid": "8f7f91ae-5b2d-4cf8-bb00-c6727254d243",
+            "kind": "song",
+            "title": "Space Motion – Pop Up The Jam",
+            "originalTitle": "Space Motion – Pop Up The Jam",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1418,
+              "genre": "House",
+              "end": 1420
+            }
+          },
+          {
+            "uid": "4956d085-7ba0-4cc5-a260-bda9d773ae55",
+            "kind": "song",
+            "title": "Smack That – Akon ft. Eminem",
+            "originalTitle": "Smack That – Akon ft. Eminem",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1420,
+              "genre": "Hip hop",
+              "end": 1422
+            }
+          },
+          {
+            "uid": "49048215-f5a8-4aed-940f-36924b6d8e06",
+            "kind": "song",
+            "title": "Disco Inferno – 50 Cent (Dunica remix, dirty)",
+            "originalTitle": "Disco Inferno – 50 Cent (Dunica remix, dirty)",
+            "isBanger": true,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": true,
+            "timing": {
+              "start": 1422,
+              "genre": "Hip hop",
+              "end": 1424
+            }
+          },
+          {
+            "uid": "c86f2ee5-e46b-4881-a9c6-da92652508ce",
+            "kind": "song",
+            "title": "Малышка",
+            "originalTitle": "Малышка",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1424,
+              "genre": "Russian pop",
+              "end": 1426
+            }
+          },
+          {
+            "uid": "7e080eb8-6ae3-4afd-93f9-6f3cb531fa61",
+            "kind": "song",
+            "title": "Я буду ебать – Moreart (Reell Moombahton Blend)",
+            "originalTitle": "Я буду ебать – Moreart (Reell Moombahton Blend)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1426,
+              "genre": "Hip hop",
+              "end": 1428
+            }
+          },
+          {
+            "uid": "046b6d95-f27c-4324-82a3-d27950faac3c",
+            "kind": "song",
+            "title": "Минор – Miyagi & Andy Panda",
+            "originalTitle": "Минор – Miyagi & Andy Panda",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1428,
+              "genre": "Hip hop",
+              "end": 1430
+            }
+          },
+          {
+            "uid": "2ace83c3-185f-4d67-b365-f7322cc96ce9",
+            "kind": "song",
+            "title": "Desce Pro Play (Pa Pa Pa) – MC Zaac, Anitta, Tyga (ZsLickHaRn Ext Rebuild)",
+            "originalTitle": "Desce Pro Play (Pa Pa Pa) – MC Zaac, Anitta, Tyga (ZsLickHaRn Ext Rebuild)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1430,
+              "genre": "Latin",
+              "end": 1432
+            }
+          },
+          {
+            "uid": "6e4967c6-a7f9-4db5-8efa-730037e74eca",
+            "kind": "song",
+            "title": "Hapesha Hamushlam – Static & Eden Ben Zaken (Dj Braindead Edit)",
+            "originalTitle": "Hapesha Hamushlam – Static & Eden Ben Zaken (Dj Braindead Edit)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1432,
+              "genre": "Mizrahi",
+              "end": 1434
+            }
+          },
+          {
+            "uid": "4274223f-94ba-4df4-b792-7fa56ba8a868",
+            "kind": "song",
+            "title": "Районы-кварталы – Звери",
+            "originalTitle": "Районы-кварталы – Звери",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1434,
+              "genre": "Russian pop",
+              "end": 1436
+            }
+          },
+          {
+            "uid": "efbe71b8-633e-4377-b7de-b51cf13e9759",
+            "kind": "song",
+            "title": "Voy voy",
+            "originalTitle": "Voy voy",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1436,
+              "genre": "Latin",
+              "end": 1438
+            }
+          },
+          {
+            "uid": "d7a0cfd6-aac0-4005-a3cb-2418a420cf8a",
+            "kind": "song",
+            "title": "קריזמו – זוזי כמו בלונדה (Ron Pilo x Or Asilon remix)",
+            "originalTitle": "קריזמו – זוזי כמו בלונדה (Ron Pilo x Or Asilon remix)",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1438,
+              "genre": "Mizrahi",
+              "end": 1440
+            }
+          },
+          {
+            "uid": "ef5405b0-9b64-4f39-b6f8-b6225e108f5d",
+            "kind": "song",
+            "title": "Mi Gente – J Balvin & Willy William (JPthed slam edit)",
+            "originalTitle": "Mi Gente – J Balvin & Willy William (JPthed slam edit)",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1440,
+              "genre": "Latin",
+              "end": 1442
+            }
+          },
+          {
+            "uid": "3c50e810-b6c5-4a81-9910-c20f256f1b2b",
+            "kind": "song",
+            "title": "Doja – Central Cee (Devile slam edit)",
+            "originalTitle": "Doja – Central Cee (Devile slam edit)",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1442,
+              "genre": "Hip hop",
+              "end": 1444
+            }
+          },
+          {
+            "uid": "d7c5bb87-a199-47df-87a5-ed34174b5921",
+            "kind": "song",
+            "title": "All I Do Is Win – DJ Khaled",
+            "originalTitle": "All I Do Is Win – DJ Khaled",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1444,
+              "genre": "Hip hop",
+              "end": 1446
+            }
+          },
+          {
+            "uid": "b4fa5a29-17a2-4133-8eb1-349afb05fa98",
+            "kind": "song",
+            "title": "Gnor! – main mix",
+            "originalTitle": "Gnor! – main mix",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1446,
+              "genre": "House",
+              "end": 1448
+            }
+          },
+          {
+            "uid": "b55654f6-55a3-41e6-915b-0606afd63380",
+            "kind": "song",
+            "title": "Мама я в Дубае (Amirez remix)",
+            "originalTitle": "Мама я в Дубае (Amirez remix)",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1448,
+              "genre": "House",
+              "end": 1450
+            }
+          },
+          {
+            "uid": "c4ff7097-e8af-4ff8-9b3d-e6927c4335ad",
+            "kind": "song",
+            "title": "Julian kordnel L/- Shimi Shimi Shake",
+            "originalTitle": "Julian kordnel L/- Shimi Shimi Shake",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1450,
+              "genre": "House",
+              "end": 1452
+            }
+          },
+          {
+            "uid": "391deaed-2e42-4b15-83cc-4096e6533d3e",
+            "kind": "song",
+            "title": "This One – Ken Ve Lo (Extended Mix)",
+            "originalTitle": "This One – Ken Ve Lo (Extended Mix)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1452,
+              "genre": "House",
+              "end": 1454
+            }
+          },
+          {
+            "uid": "027d51d7-48cf-4467-91fd-8eada0a4d7bd",
+            "kind": "song",
+            "title": "Space Motion – Banga Banga",
+            "originalTitle": "Space Motion – Banga Banga",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1454,
+              "genre": "House",
+              "end": 1456
+            }
+          },
+          {
+            "uid": "039b301c-96fc-4c80-af27-ecd46c041c2e",
+            "kind": "song",
+            "title": "Lift Me Up – Scarpelli",
+            "originalTitle": "Lift Me Up – Scarpelli",
+            "isBanger": false,
+            "isToDownload": true,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1456,
+              "genre": "House",
+              "end": 1458
+            }
+          },
+          {
+            "uid": "fc78c052-efd7-471a-abfc-796aec5e56ef",
+            "kind": "song",
+            "title": "Joga – Bontan & RRETT (Bontan Extended Edit)",
+            "originalTitle": "Joga – Bontan & RRETT (Bontan Extended Edit)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1458,
+              "genre": "House",
+              "end": 1460
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
