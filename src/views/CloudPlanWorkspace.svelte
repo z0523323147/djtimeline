@@ -106,7 +106,7 @@
   {#if loading}<p role="status">Loading plan…</p>
   {:else if !error || document.events.length}
     {#if model.tracks.length}<PartyPage {model} {selected} focused={rulerFocused} highlighted={rulerSelection} resetScale={toggleScale} {select}/>{/if}
-    <TracksPage {navigationToken} onSectionVisible={followSection} {model} {selected} {allTracks} showAll={()=>{allTracks=true;filters=emptyFilters();}} bind:filters {storageAvailable} emptyHint="Add your first track or import notes" {select} save={correct} {updateFlags} {removeSong} {copy} editTrack={t=>trackDialog.open(findEvent(t.id),{genre:t.genre,peak:t.isBanger})} bind:heading/>
+    <TracksPage planName={plan.name} {navigationToken} onSectionVisible={followSection} {model} {selected} {allTracks} showAll={()=>{allTracks=true;filters=emptyFilters();}} bind:filters {storageAvailable} emptyHint="Add your first track or import notes" {select} save={correct} {updateFlags} {removeSong} {copy} editTrack={t=>trackDialog.open(findEvent(t.id),{genre:t.genre,peak:t.isBanger})} bind:heading/>
   {:else}<button onclick={()=>load()}>Retry opening plan</button>{/if}
   <dialog bind:this={clockDialog} aria-labelledby="clock-choice-title"><h2 id="clock-choice-title">Match your note times</h2><p>Choose when the first recorded time means. This aligns your notes with new track times.</p><div class="dialog-actions"><button onclick={()=>clockDialog.close()}>Cancel</button><button onclick={()=>chooseNoteClock(false)}>{formatTime((model.blocks.find(b=>b.time!=='Unscheduled')?.start??0)%720)} · night / morning</button><button onclick={()=>chooseNoteClock(true)}>{formatTime((model.blocks.find(b=>b.time!=='Unscheduled')?.start??0)%720+720)} · afternoon / evening</button></div></dialog>
   <BackToTimeline/>
