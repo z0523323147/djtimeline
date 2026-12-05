@@ -3,7 +3,7 @@
   import type { Model, Track } from '../lib/parser';
   import { sectionRange,trackTiming } from '../lib/timeline';
   import { filterActive, googleSearch, matches, trackCounts, type Filters } from '../lib/search';
-  import { notesText, textFileName, viewLabel, viewTracks } from '../lib/export-text';
+  import { titlesText, textFileName, viewLabel, viewTracks } from '../lib/export-text';
   import { copyTitle } from '../lib/clipboard';
   /** Used in the exported .txt file name. */
   export let planName = 'Party Map';
@@ -60,7 +60,7 @@
   let exportDialog: HTMLDialogElement;
   let exportText = '', exportLabel: string[] = [], exportCount = 0, exportStatus = '';
   function openExport() {
-    exportText = notesText(exportTracks);
+    exportText = titlesText(exportTracks);
     exportLabel = viewLabel(filters, active, allTracks, section?.genre);
     exportCount = exportTracks.length; exportStatus = '';
     exportDialog.showModal();
@@ -145,7 +145,7 @@
 </section></div>
 <dialog bind:this={exportDialog} class="export-text-dialog" aria-labelledby="export-text-title">
   <h2 id="export-text-title">Export text</h2>
-  <p>{exportCount} {exportCount === 1 ? 'track' : 'tracks'} · {active ? 'filters' : 'view'}: <span dir="auto">{exportLabel.join(', ')}</span> · your notes format (can be imported back)</p>
+  <p>{exportCount} {exportCount === 1 ? 'track' : 'tracks'} · {active ? 'filters' : 'view'}: <span dir="auto">{exportLabel.join(', ')}</span> · track names only</p>
   <pre class="export-preview" dir="auto" aria-label="Exported text">{exportText}</pre>
   <p class="export-status" role="status">{exportStatus}</p>
   <div class="dialog-actions">
