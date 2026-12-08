@@ -2,13 +2,16 @@
   import { onMount, tick } from 'svelte';
   import type { AccountService, AccountUser, PrivatePlan } from '../lib/account';
   import { accountError } from '../lib/account';
-  import { blankDocument, documentFromNotes, documentModel, songEvent, validateDocument, type PlanDocument, type PlanEvent } from '../lib/documents';
+  import { blankDocument, documentModel, songEvent, validateDocument, type PlanDocument, type PlanEvent } from '../lib/documents';
   import { emptyFilters } from '../lib/search';
   import { copyTitle } from '../lib/clipboard';
   import BackToTimeline from '../components/BackToTimeline.svelte';
   import TrackDialog from '../components/TrackDialog.svelte';
+  import GenreColorsDialog from '../components/GenreColorsDialog.svelte';
   import {planSync} from '../lib/plan-sync';
-  import {downloadBackup} from '../lib/backups';
+  import {downloadBackup,type BackupPlan} from '../lib/backups';
+  import {readPlanImport} from '../lib/plan-import';
+  import {notesText,textFileName} from '../lib/export-text';
   import {putTrack,eventForTrack,alignNoteClock,formatTime,newTrackTiming} from '../lib/documents';
   import type { Track } from '../lib/parser';
   import PartyPage from './PartyPage.svelte';
@@ -32,11 +35,13 @@
   let importDialog:HTMLDialogElement | undefined;
   let importText='', importName='', importNew=true, importError='';
   let importDoc:PlanDocument|null=null, importId:string|null=null;
+  let importPlans:BackupPlan[]|null=null, importPick=0;
+  let exportDialog:HTMLDialogElement|undefined, exportFormat:'json'|'txt'='json';
   let copyOperation:{id:string;document:PlanDocument}|null=null;
   let undoImport:PlanDocument|null=null;
   let undo:{event:PlanEvent;previous:string|null;next:string|null}|null=null;
   let menuOpen=false, renaming=false, renameName=plan.name;
-  let trackDialog:TrackDialog;let clockDialog:HTMLDialogElement;
+  let trackDialog:TrackDialog;let colorsDialog:GenreColorsDialog;let clockDialog:HTMLDialogElement;
   const sync=planSync(service,user,plan.id);
   let genre = '', time = '', title = '', destination = '', peak = false, download = false, idea = false;
   const draftKey = `party-map-draft-${user.id}-${plan.id}`;
@@ -83,18 +88,36 @@
     try {const created=await service.createPlanDocument(copyOperation.id,(plan.name+' copy').slice(0,120),user.id,copyOperation.document);if(alive){onDirty(false);onOpen(created);}}
     catch(e){if(alive)error=accountError(e);}finally{if(alive)saving=false;}
   }
-  function previewImport(){try{if(importText.length>500000)throw new Error('Keep notes under 500,000 characters.');importDoc=documentFromNotes(importText);if(!documentModel(importDoc).tracks.length)throw new Error('Add at least one track.');importError='';importId=crypto.randomUUID();}catch(e){importError=accountError(e);importDoc=null;}}
-  async function readImport(e:Event){const file=(e.currentTarget as HTMLInputElement).files?.[0];if(!file)return;if(file.size>500000){importError='Choose a text file smaller than 500 KB.';return;}try{importText=await file.text();importDoc=null;}catch{importError='Could not read file.';}}
+  function resetImportPreview(){importDoc=null;importId=null;importPlans=null;importPick=0;}
+  /** JSON plan files always become a new plan; notes may replace this plan or become a new one. */
+  function previewImport(){
+    resetImportPreview();
+    try{
+      const parsed=readPlanImport(importText);
+      if(parsed.kind==='json'){importPlans=parsed.plans;pickImportPlan(parsed.plans.findIndex(p=>documentModel(p.document).tracks.length));}
+      else importDoc=parsed.document;
+      importError='';importId=crypto.randomUUID();
+    }catch(e){importError=accountError(e);resetImportPreview();}
+  }
+  function pickImportPlan(index:number){if(!importPlans)return;importPick=index;importDoc=importPlans[index].document;importName=importPlans[index].name;importNew=true;importId=crypto.randomUUID();}
+  async function readImport(e:Event){const file=(e.currentTarget as HTMLInputElement).files?.[0];if(!file)return;if(file.size>20000000){importError='Choose a file smaller than 20 MB.';return;}try{importText=await file.text();importError='';previewImport();}catch{importError='Could not read file.';}}
   async function applyImport(){
     if(!importDoc || saving)return;
-    if(importNew){saving=true;importError='';try{const created=await service.createPlanDocument(importId!,importName.trim(),user.id,importDoc);if(alive){importDialog?.close();onOpen(created);}}catch(e){if(alive)importError=accountError(e);}finally{if(alive)saving=false;}}
+    if(importNew||importPlans){saving=true;importError='';try{const created=await service.createPlanDocument(importId!,importName.trim(),user.id,importDoc);if(alive){importDialog?.close();onOpen(created);}}catch(e){if(alive)importError=accountError(e);}finally{if(alive)saving=false;}}
     else{undo=null;undoImport=structuredClone(document);try{localStorage.setItem('party-map-before-import-'+user.id+'-'+plan.id,JSON.stringify({name:plan.name,document}));}catch{downloadBackup([{name:plan.name,document}],'party-map-before-import.json');}commit({...importDoc,version:document.version===2?2:importDoc.version});importDialog?.close();selected=0;filters=emptyFilters();}
   }
-  function exportDraft(){menuOpen=false;downloadBackup([{name:plan.name,document,pending:dirty}]);}
+  function openExport(){menuOpen=false;exportFormat='json';exportDialog?.showModal();}
+  /** JSON keeps everything and imports back; .txt is the notes format. */
+  function exportPlan(){
+    const base=textFileName(plan.name,[]).replace(/[.]txt$/,'');
+    if(exportFormat==='json')downloadBackup([{name:plan.name,document,pending:dirty}],base+'.json');
+    else{const url=URL.createObjectURL(new Blob([notesText(model.tracks)],{type:'text/plain;charset=utf-8'}));const a=window.document.createElement('a');a.href=url;a.download=base+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+    exportDialog?.close();
+  }
 
 </script>
 <section class="cloud-plan" aria-labelledby="cloud-plan-title">
-  <div class="plan-toolbar"><div><h2 id="cloud-plan-title" dir="auto">{plan.name}</h2><p role="status">{status}</p></div><div class="header-actions"><button onclick={onBack}>My plans</button>{#if dirty && error}<button disabled={saving || conflict || loading} onclick={saveDocument}>{saving?'Saving…':'Retry save'}</button>{/if}<button class="add-track-button" disabled={loading||!sync.state} onclick={()=>{if(document.events.some(e=>e.kind==='time')&&!model.clock24)clockDialog.showModal();else addTrack();}}>+ Add track</button><details class="plan-actions" bind:open={menuOpen}><summary aria-label="More plan actions">More</summary><div><button onclick={()=>{menuOpen=false;renaming=!renaming;}} disabled={loading || saving}>Rename plan</button><button disabled={loading || dirty || saving} onclick={()=>{menuOpen=false;importText='';importDoc=null;importError='';importNew=true;importName=plan.name+' imported';importDialog?.showModal();}}>Import notes</button><button onclick={exportDraft} disabled={loading}>Export plan</button></div></details></div></div>
+  <div class="plan-toolbar"><div><h2 id="cloud-plan-title" dir="auto">{plan.name}</h2><p role="status">{status}</p></div><div class="header-actions"><button onclick={onBack}>My plans</button>{#if dirty && error}<button disabled={saving || conflict || loading} onclick={saveDocument}>{saving?'Saving…':'Retry save'}</button>{/if}<button class="add-track-button" disabled={loading||!sync.state} onclick={()=>{if(document.events.some(e=>e.kind==='time')&&!model.clock24)clockDialog.showModal();else addTrack();}}>+ Add track</button><details class="plan-actions" bind:open={menuOpen}><summary aria-label="More plan actions">More</summary><div><button onclick={()=>{menuOpen=false;renaming=!renaming;}} disabled={loading || saving}>Rename plan</button><button disabled={loading || dirty || saving} onclick={()=>{menuOpen=false;importText='';resetImportPreview();importError='';importNew=true;importName=plan.name+' imported';importDialog?.showModal();}}>Import plan</button><button onclick={openExport} disabled={loading}>Export plan…</button><button onclick={()=>{menuOpen=false;colorsDialog.open();}}>Genre colors</button></div></details></div></div>
   {#if renaming}<form class="new-plan-form" onsubmit={e=>{e.preventDefault();void rename();}}><div><label for="rename-name">Plan name</label><input id="rename-name" bind:value={renameName} maxlength="120" required dir="auto"/></div><button type="submit" disabled={saving}>Save name</button><button type="button" onclick={()=>renaming=false}>Cancel</button></form>{/if}
   {#if undoImport}<button onclick={()=>{if(undoImport){commit({...undoImport,version:document.version===2?2:undoImport.version});undoImport=null;}}}>Undo import replacement</button>{/if}
   {#if undo}<button onclick={undoRemoval}>Undo track removal</button>{/if}
@@ -105,24 +128,37 @@
   {#if loading}<p role="status">Loading plan…</p>
   {:else if !error || document.events.length}
     {#if model.tracks.length}<PartyPage {model} {selected} focused={rulerFocused} highlighted={rulerSelection} resetScale={toggleScale} {select}/>{/if}
-    <TracksPage {navigationToken} onSectionVisible={followSection} {model} {selected} {allTracks} showAll={()=>{allTracks=true;filters=emptyFilters();}} bind:filters {storageAvailable} emptyHint="Add your first track or import notes" {select} save={correct} {updateFlags} {removeSong} {copy} editTrack={t=>trackDialog.open(findEvent(t.id),{genre:t.genre,peak:t.isBanger})} bind:heading/>
+    <TracksPage planName={plan.name} {navigationToken} onSectionVisible={followSection} {model} {selected} {allTracks} showAll={()=>{allTracks=true;filters=emptyFilters();}} bind:filters {storageAvailable} emptyHint="Add your first track or import notes" {select} save={correct} {updateFlags} {removeSong} {copy} editTrack={t=>trackDialog.open(findEvent(t.id),{genre:t.genre,peak:t.isBanger})} bind:heading/>
   {:else}<button onclick={()=>load()}>Retry opening plan</button>{/if}
   <dialog bind:this={clockDialog} aria-labelledby="clock-choice-title"><h2 id="clock-choice-title">Match your note times</h2><p>Choose when the first recorded time means. This aligns your notes with new track times.</p><div class="dialog-actions"><button onclick={()=>clockDialog.close()}>Cancel</button><button onclick={()=>chooseNoteClock(false)}>{formatTime((model.blocks.find(b=>b.time!=='Unscheduled')?.start??0)%720)} · night / morning</button><button onclick={()=>chooseNoteClock(true)}>{formatTime((model.blocks.find(b=>b.time!=='Unscheduled')?.start??0)%720+720)} · afternoon / evening</button></div></dialog>
   <BackToTimeline/>
-  <TrackDialog draftKey={'party-map-track-draft-'+(service.cacheNamespace??'default')+'-'+user.id+'-'+plan.id} bind:this={trackDialog} genres={[...knownGenres,...model.tracks.map(t=>t.genre)]} onSave={saveTrack}/>
-  <dialog bind:this={importDialog} aria-labelledby="cloud-import-title">
-    <h2 id="cloud-import-title">Import notes into your account</h2>
-    <label for="cloud-import-text">Set notes</label><textarea id="cloud-import-text" bind:value={importText} oninput={()=>{importDoc=null;importId=null;}}></textarea>
-    <label for="cloud-import-file">Text file</label><input id="cloud-import-file" type="file" accept=".txt,text/plain" onchange={readImport}/>
+  <TrackDialog draftKey={'party-map-track-draft-'+(service.cacheNamespace??'default')+'-'+user.id+'-'+plan.id} bind:this={trackDialog} planGenres={model.tracks.map(t=>t.genre)} genres={knownGenres} onSave={saveTrack}/>
+  <GenreColorsDialog bind:this={colorsDialog} genres={[...model.tracks.map(t=>t.genre),...knownGenres]}/>
+  <dialog bind:this={importDialog} class="plan-import-dialog" aria-labelledby="cloud-import-title">
+    <h2 id="cloud-import-title">Import plan</h2>
+    <p>A plan JSON file, or your notes.</p>
+    <label for="cloud-import-file">Plan file (.json, or .txt notes)</label><input id="cloud-import-file" type="file" accept=".json,application/json,.txt,text/plain" onchange={readImport}/>
+    <label for="cloud-import-text">Or paste plan JSON or notes</label><textarea id="cloud-import-text" dir="auto" placeholder={'{"format":"party-map", …}'} bind:value={importText} oninput={resetImportPreview}></textarea>
     <button onclick={previewImport} disabled={saving}>Preview import</button>
     {#if importDoc}
-      <p>{documentModel(importDoc).tracks.length} tracks · {documentModel(importDoc).sections.length} genre sections</p>
+      <div class="import-summary"><p>{documentModel(importDoc).tracks.length} tracks · {documentModel(importDoc).sections.length} genre sections</p>
+      {#if importPlans}<p>JSON always creates a new plan. This plan stays as it is.</p>{/if}</div>
+      {#if importPlans && importPlans.length>1}<label for="cloud-import-pick">This file has {importPlans.length} plans. Choose one</label><select id="cloud-import-pick" value={importPick} onchange={e=>pickImportPlan(Number((e.currentTarget as HTMLSelectElement).value))}>{#each importPlans as p,i}<option value={i}>{p.name} · {documentModel(p.document).tracks.length} tracks</option>{/each}</select>{/if}
       <ul>{#each documentModel(importDoc).tracks.slice(0,3) as track}<li dir="auto">{track.title}</li>{/each}</ul>
-      <label class="song-flags"><input type="checkbox" bind:checked={importNew}/>Create a new plan</label>
-      {#if importNew}<label for="cloud-import-name">New plan name</label><input id="cloud-import-name" bind:value={importName} maxlength="120"/>
+      {#if !importPlans}<label class="song-flags"><input type="checkbox" bind:checked={importNew}/>Create a new plan</label>{/if}
+      {#if importNew||importPlans}<label for="cloud-import-name">New plan name</label><input id="cloud-import-name" dir="auto" bind:value={importName} maxlength="120"/>
       {:else}<p>Replace all content in <strong dir="auto">{plan.name}</strong>. This replaces the plan content and saves automatically. A recovery copy is kept on this browser.</p>{/if}
     {/if}
     {#if importError}<p role="alert" class="account-error">{importError}</p>{/if}
-    <div class="dialog-actions"><button disabled={saving} onclick={()=>importDialog?.close()}>Cancel</button><button disabled={saving || !importDoc || (importNew && !importName.trim())} onclick={applyImport}>{saving?'Importing…':importNew?'Create imported plan':'Replace this plan content'}</button></div>
+    <div class="dialog-actions"><button disabled={saving} onclick={()=>importDialog?.close()}>Cancel</button><button class="primary" disabled={saving || !importDoc || ((importNew||importPlans) && !importName.trim())} onclick={applyImport}>{saving?'Importing…':(importNew||importPlans)?'Create imported plan':'Replace this plan content'}</button></div>
+  </dialog>
+  <dialog bind:this={exportDialog} class="plan-export-dialog" aria-labelledby="plan-export-title">
+    <h2 id="plan-export-title">Export plan</h2>
+    <p><span dir="auto">{plan.name}</span> · {model.tracks.length} tracks</p>
+    <fieldset class="export-formats"><legend>File format</legend>
+      <label class="export-format" class:selected={exportFormat==='json'}><input type="radio" name="plan-export-format" value="json" bind:group={exportFormat}/><span><strong>JSON</strong><span class="format-tag">Default</span><span class="format-note">Full plan: times, genres, peaks, downloads, ideas. Import it back any time.</span></span></label>
+      <label class="export-format" class:selected={exportFormat==='txt'}><input type="radio" name="plan-export-format" value="txt" bind:group={exportFormat}/><span><strong>Text notes (.txt)</strong><span class="format-note">Your notes format: times, (genre) lines, -- and /// markers.</span></span></label>
+    </fieldset>
+    <div class="dialog-actions"><button onclick={()=>exportDialog?.close()}>Cancel</button><button class="primary" onclick={exportPlan}>Download</button></div>
   </dialog>
 </section>

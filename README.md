@@ -8,14 +8,16 @@ A track-first DJ planner built with Astro and Svelte. Open a plan, see the whole
 
 - Empty initial workspace with searchable My plans, desktop rail/collapse and mobile plan switcher.
 - Compact **Add track** dialog with genre suggestions, editable day offsets and an optional ending. A fresh track starts at the last chronological track’s explicit end when available, or at the current clock time. The dialog suggests a day for overnight entries.
-- Automatic contiguous genre sections. An explicit ending before the next track leaves a real blank gap. Omitted endings follow the next known start. Hip-hop and `100` share red ruler styling and category transitions while keeping their genre labels.
+- Automatic contiguous genre sections. An explicit ending before the next track leaves a real blank gap. Omitted endings follow the next known start. Genres in the red group (by default Hip hop, `100` and Dancehall) share red ruler styling and In/Out transition arrows while keeping their genre labels.
 - Compact sticky ruler stays visible above tracks. Every genre interval is clickable; selection shows whole-hour anchors and the selected start/end times, then scrolls to its tracks. All tracks scrolling highlights the visible genre section. Full scale restores five-minute desktop / ten-minute phone labels and stays enabled while scrolling. Start/end labels sit beside the highlighted interval. Estimated boundaries retain ~ and unknown endings stay explicit.
 - Tracks are numbered in plan order and grouped into continuous chapters: keep scrolling to reach the next genre section while the sticky ruler follows. Filtering preserves those plan-wide numbers. Peaks, Downloads, Ideas and genre filters show whole-plan counts.
 - Expand Genre sections for large controls with visible start times/ranges and track counts. The compact opening brings tracks closer; mobile My plans opens the list directly. Copy/edit/Find Google search/remove controls retain accessible names, and Full scale has a 44px target. Both themes keep readable status tags.
 - Supabase email/password login and private plans. Committed edits save automatically with revisions, stable retry IDs and recoverable conflict copies.
 - Cached complete plans and pending changes reopen offline in the connected HTML. Reconnect retries under the original account; denied/quota-limited storage is reported honestly.
-- Original pasted/.txt notes import with preview. **Import original party** creates a new plan from the 126-track set.
-- JSON backup/export of one plan or all own plans, including pending drafts; validated restore creates new private plans. No auth credentials or other accounts are included.
+- **Import plan** (More menu) takes a plan JSON file first, or pasted/.txt notes, with preview. A JSON file always creates a new plan; notes can replace the open plan or create a new one. **Import original party** creates a new plan from the 126-track set.
+- **Export plan…** (More menu) downloads JSON by default (the full plan, imports back) or Text notes (.txt) in the notes format. JSON backup/export of one plan or all own plans, including pending drafts; validated restore creates new private plans. No auth credentials or other accounts are included.
+- **Genre colors** (More menu): put genres into six fixed colors, several genres per color. The red group also drives the In/Out arrows. Saved on this browser for all plans. Tap **+ Add** to pick from your genres, with the current plan's genres first.
+- **Export text** (track list header): copy or download the track names you are looking at, one per line. Active filters (genre, Peaks, Downloads, Ideas, search) decide what is exported; with no filter it exports the selected section, or every track under All tracks.
 - Dark, Light and System themes, multilingual names, keyboard/touch controls and a masked creation dialog.
 
 ## Develop
@@ -38,6 +40,8 @@ pnpm build:site
 pnpm build:offline
 pnpm build:connected
 ~~~
+
+The latest HTML files are also attached to each [GitHub release](https://github.com/z0523323147/djtimeline/releases/latest) for direct download.
 
 - dist/site/ — static website; serve the entire directory.
 - dist/party-map.html — local named plans, no login or automatic network requests. Open directly in Chrome or send the single file.

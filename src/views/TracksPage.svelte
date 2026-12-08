@@ -3,6 +3,10 @@
   import type { Model, Track } from '../lib/parser';
   import { sectionRange,trackTiming } from '../lib/timeline';
   import { filterActive, googleSearch, matches, trackCounts, type Filters } from '../lib/search';
+  import { titlesText, textFileName, viewLabel, viewTracks } from '../lib/export-text';
+  import { copyTitle } from '../lib/clipboard';
+  /** Used in the exported .txt file name. */
+  export let planName = 'Party Map';
   export let emptyHint = 'Import notes to begin';
   export let model: Model;
   export let selected: number;
@@ -52,6 +56,27 @@
   $: section = model.sections[selected];
   $: visible = model.tracks.filter(t => matches(t, filters));
   $: counts = trackCounts(model.tracks);
+  $: exportTracks = viewTracks(model.tracks, section?.id, allTracks, active, t => matches(t, filters));
+  let exportDialog: HTMLDialogElement;
+  let exportText = '', exportLabel: string[] = [], exportCount = 0, exportStatus = '';
+  function openExport() {
+    exportText = titlesText(exportTracks);
+    exportLabel = viewLabel(filters, active, allTracks, section?.genre);
+    exportCount = exportTracks.length; exportStatus = '';
+    exportDialog.showModal();
+  }
+  async function copyExport() {
+    try { await copyTitle(exportText, exportDialog); exportStatus = 'Copied ' + exportCount + ' tracks.'; }
+    catch { exportStatus = 'Copy is blocked here. Use Download .txt instead.'; }
+  }
+  function downloadExport() {
+    const url = URL.createObjectURL(new Blob([exportText], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url; link.download = textFileName(planName, exportLabel);
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    exportStatus = 'Downloaded ' + link.download;
+  }
   async function edit(track: Track) {
     editing = track.id; draft = track.title;draftPeak=track.isBanger;draftDownload=track.isToDownload;draftIdea=track.isMyIdea;
     await tick(); editor.focus(); editor.select();
@@ -69,6 +94,7 @@
     </div>{#if model.tracks.length}<div class="detail-nav">
       <button aria-label="Previous section" disabled={browsing || selected === 0} onclick={() => select(selected - 1)}>←</button>
       <button aria-label="Next section" disabled={browsing || selected >= model.sections.length - 1} onclick={() => select(selected + 1)}>→</button>
+      <button class="export-text-button" disabled={!exportTracks.length} onclick={openExport}>Export text ({exportTracks.length})</button>
     </div>{/if}</div>
     {#if model.tracks.length}<div class="filters">
       <input id="search" type="search" aria-label="Search all tracks" placeholder="Search all tracks…" dir="auto" bind:value={filters.query} />
@@ -117,3 +143,14 @@
   </ol>
   <p class="result-bar" role="status">{visible.length} tracks shown · {active ? 'Filters combine together' : 'Scroll through every section'}{storageAvailable ? '' : ' · Edits are session-only'}</p>
 </section></div>
+<dialog bind:this={exportDialog} class="export-text-dialog" aria-labelledby="export-text-title">
+  <h2 id="export-text-title">Export text</h2>
+  <p>{exportCount} {exportCount === 1 ? 'track' : 'tracks'} · {active ? 'filters' : 'view'}: <span dir="auto">{exportLabel.join(', ')}</span> · track names only</p>
+  <pre class="export-preview" dir="auto" aria-label="Exported text">{exportText}</pre>
+  <p class="export-status" role="status">{exportStatus}</p>
+  <div class="dialog-actions">
+    <button type="button" onclick={() => exportDialog.close()}>Close</button>
+    <button type="button" onclick={downloadExport}>Download .txt</button>
+    <button type="button" class="primary" onclick={copyExport}>Copy</button>
+  </div>
+</dialog>

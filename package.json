@@ -1,6 +1,6 @@
 {
   "name": "party-map",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "Track-first DJ planner with private Supabase plans and self-contained HTML builds",

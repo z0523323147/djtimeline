@@ -3,6 +3,8 @@
   import {formatTime} from '../lib/documents';
   import type { Model } from '../lib/parser';
   import { boundary, changeTime, fullClock, color, hipChanges, position } from '../lib/timeline';
+  import { genreColors } from '../lib/genre-color-store';
+  import { genreColorId, genreColorIds, genreColorVar, otherColor } from '../lib/genre-colors';
   export let model: Model;
   export let selected: number;
   export let focused = false;
@@ -28,7 +30,9 @@
   $: hours = ticks.filter(t=>t===start||t===end||t%hourStep===0).filter(t=>t===start||t===end||position(t,start,end,width)>42&&width-position(t,start,end,width)>42);
   $: minutes = ticks.filter(t=>t!==start&&t!==end&&t%60!==0&&t%minuteStep===0);
   $: current = model.sections.find(s=>s.id===selected);
-  $: transitions = hipChanges(model);
+  $: transitions = hipChanges(model, $genreColors);
+  $: legend = genreColorIds.map(id=>({id,color:genreColorVar[id],genres:[...new Map(model.sections.filter(s=>genreColorId(s.genre,$genreColors)===id).map(s=>[s.genre.trim().toLocaleLowerCase(),s.genre.trim()])).values()]})).filter(g=>g.genres.length&&g.id!==otherColor);
+  $: hasOther = model.sections.some(s=>genreColorId(s.genre,$genreColors)===otherColor);
   $: display = model.clock24?formatTime:fullClock;
   $: next = current ? model.sections[current.id+1] : undefined;
   $: ending = current ? next?.start===current.end?changeTime(next):current.end>current.start?(current.tracks.at(-1)?.explicitEnd!==undefined?'':'~')+display(current.end):'not recorded' : '';
@@ -43,7 +47,7 @@
 <section class="timeline-dock" bind:this={dock} aria-labelledby="overview-heading">
   <div class="timeline-head">
     <h2 id="overview-heading" tabindex="-1">Party timeline</h2>
-    <div class="legend" aria-label="Genre colors"><span><i class="dot" style="--color:var(--cyan)"></i>Other genres</span><span><i class="dot" style="--color:var(--hip)"></i>Hip-hop / 100</span><span><i class="dot" style="--color:var(--fire)"></i>Peak</span></div>
+    <div class="legend" aria-label="Genre colors">{#each legend as group}<span dir="auto"><i class="dot" style={'--color:'+group.color}></i>{group.genres.join(', ')}</span>{/each}{#if hasOther||!legend.length}<span><i class="dot" style={'--color:'+genreColorVar[otherColor]}></i>{legend.length?'Other genres':'Genres'}</span>{/if}<span><i class="dot" style="--color:var(--fire)"></i>Peak</span></div>
   </div>
   <div class="party-summary" bind:clientWidth={mapWidth}>
     <svg viewBox={'-6 0 '+(width+12)+' '+(highlighted?92:66)} style={'height:'+(highlighted?92:66)+'px'} role="group" aria-label="Party time ruler">
@@ -58,7 +62,7 @@
         <g class="ruler-section" class:lit={selected===section.id} data-ruler-section={section.id} role="button" tabindex="0" aria-label={section.genre+', '+boundary(section)+', open '+section.tracks.length+' tracks'} aria-pressed={selected===section.id} onclick={()=>select(section.id)} onkeydown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(section.id);}}}>
           <title>{section.genre} · {boundary(section)} · {section.tracks.length} tracks</title>
           <rect class="ruler-hit" x={Math.min(width-4,left)} y="34" width={barWidth} height="32" fill="transparent"/>
-          <rect class="ruler-bar" x={Math.min(width-4,left)} y="39" width={barWidth} height="22" rx="2" fill={color(section.genre)}/>
+          <rect class="ruler-bar" x={Math.min(width-4,left)} y="39" width={barWidth} height="22" rx="2" fill={color(section.genre,$genreColors)}/>
           {#if section.tracks.some(t=>t.isBanger)}<line x1={left} x2={Math.min(width,left+barWidth)} y1="62" y2="62" stroke="var(--fire)" stroke-width="2"/>{/if}
         </g>
       {/each}
@@ -82,7 +86,7 @@
   <summary>Genre sections <span class="filter-count">{model.sections.length}</span><span class="sequence-hint">Choose a section</span></summary>
   <div class="section-buttons" role="group" aria-label="Genre sequence">
     {#each model.sections as s}
-      <button data-section={s.id} class:wide={s.genre.length>15||s.genre==='Unspecified'} class:terminal-section={s.start===s.end} class:lit={selected===s.id} style={'--genre:'+color(s.genre)} aria-label={s.genre+', '+boundary(s)+', open '+s.tracks.length+' tracks'} aria-pressed={selected===s.id} title={boundary(s)+(s.start===s.end?' · ending not noted':'')} onclick={()=>select(s.id)}>
+      <button data-section={s.id} class:wide={s.genre.length>15||s.genre==='Unspecified'} class:terminal-section={s.start===s.end} class:lit={selected===s.id} style={'--genre:'+color(s.genre,$genreColors)} aria-label={s.genre+', '+boundary(s)+', open '+s.tracks.length+' tracks'} aria-pressed={selected===s.id} title={boundary(s)+(s.start===s.end?' · ending not noted':'')} onclick={()=>select(s.id)}>
         <span class="genre-label"><span class="genre-name" dir="auto">{s.genre}</span><span class="genre-time" dir="ltr">{changeTime(s)}</span></span><span class="section-count" aria-label={s.tracks.length+' tracks'}>{s.tracks.length}</span>
       </button>
     {/each}

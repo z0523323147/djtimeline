@@ -1,7 +1,11 @@
 <script lang="ts">
  import {tick} from 'svelte';
+ import {genreColors} from '../lib/genre-color-store';
+ import {genreColor} from '../lib/genre-colors';
  import {clockMinute,formatTime,suggestedStartDay,type newTrackTiming,type PlanEvent} from '../lib/documents';
  export let genres:string[]=[];
+ /** Genres already used in the open plan; suggested first. */
+ export let planGenres:string[]=[];
  export let draftKey='party-map-track-draft';
  let sourceUntimed=false;
  export let onSave:(input:{uid?:string;title:string;genre:string;start?:number;end?:number;peak:boolean;download:boolean;idea:boolean})=>void;
@@ -12,7 +16,11 @@
  let reference:number|undefined;
  const days = [0,1,2,3,4,5,6,7];
  let suggestions=false,index=0;
- $: options=[...new Map(genres.filter(g=>g!=='Unspecified').map(g=>[g.trim().toLocaleLowerCase(),g.trim()])).values()].filter(g=>!genre||g.toLocaleLowerCase().includes(genre.toLocaleLowerCase())).sort((a,b)=>Number(!a.toLocaleLowerCase().startsWith(genre.toLocaleLowerCase()))-Number(!b.toLocaleLowerCase().startsWith(genre.toLocaleLowerCase()))||a.localeCompare(b)).slice(0,8);
+ const unique=(list:string[])=>[...new Map(list.filter(g=>g&&g!=='Unspecified').map(g=>[g.trim().toLocaleLowerCase(),g.trim()])).values()];
+ const matching=(list:string[],typed:string)=>list.filter(g=>!typed||g.toLocaleLowerCase().includes(typed.toLocaleLowerCase())).sort((a,b)=>Number(!a.toLocaleLowerCase().startsWith(typed.toLocaleLowerCase()))-Number(!b.toLocaleLowerCase().startsWith(typed.toLocaleLowerCase()))||a.localeCompare(b));
+ $: inPlan=matching(unique(planGenres),genre).slice(0,8);
+ $: inOther=matching(unique(genres).filter(g=>!unique(planGenres).some(p=>p.toLocaleLowerCase()===g.toLocaleLowerCase())),genre).slice(0,Math.max(3,8-inPlan.length));
+ $: options=[...inPlan,...inOther];
  async function show(){
   error='';suggestions=false;touched=false;
   dialog.showModal();await tick();nameInput.focus();
@@ -74,7 +82,7 @@
   <div class="dialog-heading"><h2 id="track-dialog-title">{uid?'Edit track':'Add track'}</h2><button type="button" aria-label="Close track editor" onclick={cancel}>×</button></div>
   <label for="track-name">Track name</label><input id="track-name" bind:this={nameInput} bind:value={title} dir="auto" required maxlength="500" autocomplete="off"/>
   <div class="genre-field"><label for="track-genre">Genre</label><input id="track-genre" bind:value={genre} required maxlength="120" dir="auto" role="combobox" aria-autocomplete="list" aria-expanded={suggestions&&options.length>0} aria-controls="genre-options" aria-activedescendant={suggestions&&options.length?'genre-option-'+index:undefined} autocomplete="off" onfocus={()=>{suggestions=true;index=0;}} oninput={()=>{suggestions=true;index=0;}} onkeydown={keys}/>
-   {#if suggestions&&options.length}<ul id="genre-options" role="listbox" aria-label="Existing genres">{#each options as option,i}<li id={'genre-option-'+i} role="option" aria-selected={i===index}><button type="button" tabindex="-1" onmousedown={e=>e.preventDefault()} onclick={()=>choose(option)}>{option}</button></li>{/each}</ul>{/if}
+   {#if suggestions&&options.length}<ul id="genre-options" role="listbox" aria-label="Existing genres">{#each options as option,i}{#if i===0&&inPlan.length}<li class="genre-group-label" role="presentation">In this plan</li>{/if}{#if i===inPlan.length&&inOther.length}<li class="genre-group-label" role="presentation">{inPlan.length?'Your other plans':'Your plans'}</li>{/if}<li id={'genre-option-'+i} role="option" aria-selected={i===index}><button type="button" tabindex="-1" onmousedown={e=>e.preventDefault()} onclick={()=>choose(option)}><i class="dot" style={'--color:'+genreColor(option,$genreColors)} aria-hidden="true"></i><span dir="auto">{option}</span></button></li>{/each}</ul>{/if}
   </div>
   {#if sourceUntimed}<p>Leave start blank to keep the original timing from your notes.</p>{/if}
   <div class="time-fields"><div><label for="track-start">Start time</label><input id="track-start" type="time" value={start} oninput={e=>changeStart(e.currentTarget.value)} required={!sourceUntimed} dir="ltr" onfocus={()=>suggestions=false}/></div><div><label for="track-end">End time <span>(optional)</span></label><input id="track-end" type="time" value={end} oninput={e=>{end=e.currentTarget.value;suggestEndDay();}} dir="ltr" onfocus={()=>suggestions=false}/></div></div>

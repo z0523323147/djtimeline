@@ -234,3 +234,17 @@ dialog .dialog-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex
  .toggles{gap:6px}
  .toggles button{padding-inline:8px}
 }
+.genre-field button{display:flex;align-items:center;gap:8px}.genre-field .dot{width:9px;height:9px}.genre-group-label{color:var(--muted);font-size:12px;padding:6px 10px 2px}.genre-group-label:not(:first-child){border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
+.genre-colors-dialog{width:min(560px,calc(100% - 24px))}.genre-colors-dialog h2{margin:0}.color-groups{list-style:none;margin:0;padding:0}.color-group{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.color-group:first-child{border-top:0}
+.color-swatch{width:18px;height:18px;border-radius:5px;background:var(--color);flex:none;margin-top:3px}.color-body{flex:1;min-width:0}.color-body h3{font-size:15px;font-weight:600;margin:0 0 6px}.color-note{color:var(--muted);font-weight:400;font-size:12px}
+.color-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.genre-chip{display:inline-flex;align-items:center;gap:2px;background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:0 2px 0 12px;min-height:36px}.genre-chip button{border:0;background:transparent;min-width:36px;min-height:36px;padding:0;font-size:18px;color:var(--muted)}.genre-chip button:hover{color:var(--text)}
+.add-chip{border-style:dashed;border-radius:999px;min-height:36px;padding:0 14px}.add-genre{display:flex;gap:6px;flex:1;min-width:200px}.add-genre input{flex:1;min-width:0;background:var(--bg)}
+.detail-nav{flex-wrap:wrap;justify-content:flex-end}.detail-nav .export-text-button{min-width:auto;padding:8px 14px;white-space:nowrap}
+.export-text-dialog h2{margin:0}.export-text-dialog p{margin:8px 0 16px}
+.export-preview{margin:0;max-height:50dvh;overflow:auto;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.export-text-dialog .export-status{min-height:1.2em;margin:10px 0 0}
+.genre-suggestions{display:flex;flex-wrap:wrap;gap:6px;width:100%;max-height:180px;overflow:auto;padding:2px 0}.suggest-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;min-height:40px;padding:0 14px;font-size:14px}.chip-dot{width:10px;height:10px;border-radius:50%;background:var(--color)}
+.plan-import-dialog input[type=file]{min-height:44px}.plan-import-dialog>button{margin-top:10px}.import-summary{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:14px}.import-summary p{margin:0;color:var(--text)}.import-summary p+p{margin-top:4px;color:var(--muted)}
+.export-formats{border:0;margin:0;padding:0}.export-formats legend{font-size:13px;color:var(--muted);margin-bottom:4px}
+.export-format{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;cursor:pointer;min-height:44px}.export-format.selected{border:2px solid var(--cyan);padding:11px 13px}.export-format input{margin-top:4px;width:20px;height:20px;flex:none}.export-format strong{color:var(--text)}
+.format-tag{font-size:12px;background:color-mix(in srgb,var(--cyan) 18%,transparent);color:var(--cyan);padding:2px 8px;border-radius:8px;margin-left:8px}.format-note{display:block;color:var(--muted);font-size:14px;margin-top:2px}

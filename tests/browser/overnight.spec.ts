@@ -52,8 +52,11 @@ async function importBackup(page: Page, backup: {format:string;version:number;pl
 
 async function exportBackup(page: Page) {
   await page.getByLabel('More plan actions').click();
+  await page.getByRole('button', {name:'Export plan…', exact:true}).click({timeout:5000});
+  const exportDialog = page.locator('.plan-export-dialog');
+  await expect(exportDialog.getByRole('radio', {name:/JSON/})).toBeChecked();
   const [download] = await Promise.all([
-    page.waitForEvent('download', {timeout:7000}), page.getByRole('button', {name:'Export plan', exact:true}).click({timeout:5000}),
+    page.waitForEvent('download', {timeout:7000}), exportDialog.getByRole('button', {name:'Download', exact:true}).click({timeout:5000}),
   ]);
   return JSON.parse(await readFile(await download.path(), 'utf8'));
 }
