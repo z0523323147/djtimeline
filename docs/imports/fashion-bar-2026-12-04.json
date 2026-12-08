@@ -3,10 +3,565 @@
   "version": 1,
   "plans": [
     {
-      "name": "Fashion bar — 4.12.26 23:00–00:20",
+      "name": "Fashion bar — 4.12.26 21:46–00:20",
       "document": {
         "version": 2,
         "events": [
+          {
+            "uid": "6657014e-acd6-4c9d-b78a-2b0837527bde",
+            "kind": "song",
+            "title": "Розовое вино – Элджей & Feduk",
+            "originalTitle": "Розовое вино – Элджей & Feduk",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1306,
+              "genre": "Russian pop",
+              "end": 1308
+            }
+          },
+          {
+            "uid": "30b6b5eb-16ee-4a6e-b4fc-59042745bbe9",
+            "kind": "song",
+            "title": "Talk to you (Stas)",
+            "originalTitle": "Talk to you (Stas)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1308,
+              "genre": "House",
+              "end": 1310
+            }
+          },
+          {
+            "uid": "d0dc844e-307c-4d50-b091-1b3ed10b7c46",
+            "kind": "song",
+            "title": "Edge of Desire",
+            "originalTitle": "Edge of Desire",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1310,
+              "genre": "House",
+              "end": 1312
+            }
+          },
+          {
+            "uid": "639002d0-50ed-4104-a2da-737642d5cdec",
+            "kind": "song",
+            "title": "Банк",
+            "originalTitle": "Банк",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1312,
+              "genre": "Hip hop",
+              "end": 1314
+            }
+          },
+          {
+            "uid": "2650b5af-54be-42dd-be6d-2a7bd5337819",
+            "kind": "song",
+            "title": "DtMF – Bad Bunny (Cafe)",
+            "originalTitle": "DtMF – Bad Bunny (Cafe)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1314,
+              "genre": "Latin",
+              "end": 1316
+            }
+          },
+          {
+            "uid": "dfd8b147-8dfd-4275-82da-c6f688ca77c6",
+            "kind": "song",
+            "title": "Любимка – NILETTO",
+            "originalTitle": "Любимка – NILETTO",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1316,
+              "genre": "Russian pop",
+              "end": 1318
+            }
+          },
+          {
+            "uid": "647885a4-261a-4325-8ccb-55fd67c6cba6",
+            "kind": "song",
+            "title": "Popcorn (12:24)",
+            "originalTitle": "Popcorn (12:24)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1318,
+              "genre": "House",
+              "end": 1320
+            }
+          },
+          {
+            "uid": "31084c09-0bd8-4ad3-8646-a5a94fed5871",
+            "kind": "song",
+            "title": "Say What – Rampa",
+            "originalTitle": "Say What – Rampa",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1320,
+              "genre": "House",
+              "end": 1322
+            }
+          },
+          {
+            "uid": "dbcd4187-2f91-4403-aad3-468442ff3465",
+            "kind": "song",
+            "title": "Ya tanvyy do ytra",
+            "originalTitle": "Ya tanvyy do ytra",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1322,
+              "genre": "Russian pop",
+              "end": 1324
+            }
+          },
+          {
+            "uid": "c22da528-29e6-4795-867b-168815e92339",
+            "kind": "song",
+            "title": "Грустный дэнс (4pm)",
+            "originalTitle": "Грустный дэнс (4pm)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1324,
+              "genre": "Russian pop",
+              "end": 1326
+            }
+          },
+          {
+            "uid": "f065cdcb-748d-498b-a5a5-c50c81b6ece5",
+            "kind": "song",
+            "title": "Отпускаю небо",
+            "originalTitle": "Отпускаю небо",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1326,
+              "genre": "Russian pop",
+              "end": 1328
+            }
+          },
+          {
+            "uid": "e5920bff-23e7-44e5-ae2c-fd1891c2bb1e",
+            "kind": "song",
+            "title": "Qe riqo",
+            "originalTitle": "Qe riqo",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1328,
+              "genre": "Latin",
+              "end": 1330
+            }
+          },
+          {
+            "uid": "023373e4-65fb-49d7-b389-e5c910fa94dc",
+            "kind": "song",
+            "title": "Somebody That I Used to Know x Steffany",
+            "originalTitle": "Somebody That I Used to Know x Steffany",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1330,
+              "genre": "Pop",
+              "end": 1332
+            }
+          },
+          {
+            "uid": "05a80ce0-3925-4fec-9fe4-5123730d3c09",
+            "kind": "song",
+            "title": "Calabria",
+            "originalTitle": "Calabria",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1332,
+              "genre": "House",
+              "end": 1334
+            }
+          },
+          {
+            "uid": "5c831877-a631-434f-9f5b-65b6090e4527",
+            "kind": "song",
+            "title": "Thrift Shop – Macklemore & Ryan Lewis feat. Wanz",
+            "originalTitle": "Thrift Shop – Macklemore & Ryan Lewis feat. Wanz",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1334,
+              "genre": "Hip hop",
+              "end": 1336
+            }
+          },
+          {
+            "uid": "c4231292-2542-42ab-b184-291e10e497b9",
+            "kind": "song",
+            "title": "Я буду ебать x Sean Paul",
+            "originalTitle": "Я буду ебать x Sean Paul",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1336,
+              "genre": "Hip hop",
+              "end": 1338
+            }
+          },
+          {
+            "uid": "baaf818a-0d57-471b-9795-a06a71657ef5",
+            "kind": "song",
+            "title": "Sofa luv ялрс",
+            "originalTitle": "Sofa luv ялрс",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1338,
+              "genre": "House",
+              "end": 1340
+            }
+          },
+          {
+            "uid": "5c1f9548-8dc3-400b-b4f7-15eef3362823",
+            "kind": "song",
+            "title": "They Not Like Us x Candy Shop",
+            "originalTitle": "They Not Like Us x Candy Shop",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1340,
+              "genre": "Hip hop",
+              "end": 1342
+            }
+          },
+          {
+            "uid": "c5c4387a-3511-41ba-9724-11a69eadfbba",
+            "kind": "song",
+            "title": "Locked Out of Heaven – Bruno Mars",
+            "originalTitle": "Locked Out of Heaven – Bruno Mars",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1342,
+              "genre": "Pop",
+              "end": 1344
+            }
+          },
+          {
+            "uid": "5d805ad4-fcd0-4d84-a399-81bf36e8d1d4",
+            "kind": "song",
+            "title": "Feel So Close – Calvin Harris",
+            "originalTitle": "Feel So Close – Calvin Harris",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1344,
+              "genre": "House",
+              "end": 1346
+            }
+          },
+          {
+            "uid": "b762ed70-56a0-430e-81b9-8cba24f0267c",
+            "kind": "song",
+            "title": "Девочка в тренде",
+            "originalTitle": "Девочка в тренде",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1346,
+              "genre": "Russian pop",
+              "end": 1348
+            }
+          },
+          {
+            "uid": "e5406342-ce9a-4e88-abc4-7418e5d34afd",
+            "kind": "song",
+            "title": "Если в сердце живёт любовь",
+            "originalTitle": "Если в сердце живёт любовь",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1348,
+              "genre": "Russian pop",
+              "end": 1350
+            }
+          },
+          {
+            "uid": "dcfec085-3f97-43b6-8ce6-748624bf57c7",
+            "kind": "song",
+            "title": "Moving to the Sun x Children",
+            "originalTitle": "Moving to the Sun x Children",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1350,
+              "genre": "House",
+              "end": 1352
+            }
+          },
+          {
+            "uid": "548ac5ce-debd-4ee2-bb5f-f77618349db3",
+            "kind": "song",
+            "title": "Unique Moment – Volkoder",
+            "originalTitle": "Unique Moment – Volkoder",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1352,
+              "genre": "House",
+              "end": 1354
+            }
+          },
+          {
+            "uid": "b07b2ab1-3eee-4ff0-960d-c9bc57911f7b",
+            "kind": "song",
+            "title": "Экспонат – Ленинград (גרסה של לאו)",
+            "originalTitle": "Экспонат – Ленинград (גרסה של לאו)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1354,
+              "genre": "Russian pop",
+              "end": 1356
+            }
+          },
+          {
+            "uid": "19c67b04-9ecf-412d-8789-f43575071df8",
+            "kind": "song",
+            "title": "Toxi (1:36)",
+            "originalTitle": "Toxi (1:36)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1356,
+              "genre": "Pop",
+              "end": 1358
+            }
+          },
+          {
+            "uid": "f91e335f-29e9-4437-b076-10140873a6bf",
+            "kind": "song",
+            "title": "Mo chiko (גרסה של לאו)",
+            "originalTitle": "Mo chiko (גרסה של לאו)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1358,
+              "genre": "Latin",
+              "end": 1360
+            }
+          },
+          {
+            "uid": "7d6809a0-ab48-4d6e-a207-badb8d5e8a9b",
+            "kind": "song",
+            "title": "Neuvayol (גרסה של לאו)",
+            "originalTitle": "Neuvayol (גרסה של לאו)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1360,
+              "genre": "Russian pop",
+              "end": 1362
+            }
+          },
+          {
+            "uid": "1eeab722-a6a4-4a92-92f9-09b47440406e",
+            "kind": "song",
+            "title": "Beni el",
+            "originalTitle": "Beni el",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1362,
+              "genre": "Mizrahi",
+              "end": 1364
+            }
+          },
+          {
+            "uid": "3ccc1296-71b9-4c06-8ae7-3449388f984d",
+            "kind": "song",
+            "title": "Седая ночь – Ласковый май (גרסה של לאו)",
+            "originalTitle": "Седая ночь – Ласковый май (גרסה של לאו)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1364,
+              "genre": "Russian pop",
+              "end": 1366
+            }
+          },
+          {
+            "uid": "9459d7db-87f8-4218-8dcb-5316208dc0e0",
+            "kind": "song",
+            "title": "Красиво (גרסה של לאו)",
+            "originalTitle": "Красиво (גרסה של לאו)",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1366,
+              "genre": "Russian pop",
+              "end": 1368
+            }
+          },
+          {
+            "uid": "29f404b2-58a7-4486-8c13-7864e4c31f4c",
+            "kind": "song",
+            "title": "Booya",
+            "originalTitle": "Booya",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1368,
+              "genre": "House",
+              "end": 1370
+            }
+          },
+          {
+            "uid": "6f4cfaa1-4d11-4b50-8259-2ebf8651e9c9",
+            "kind": "song",
+            "title": "Комета",
+            "originalTitle": "Комета",
+            "isBanger": true,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": true,
+            "timing": {
+              "start": 1370,
+              "genre": "Russian pop",
+              "end": 1372
+            }
+          },
+          {
+            "uid": "85f4ff69-ea29-4a3b-8763-fd26064edebb",
+            "kind": "song",
+            "title": "Rumba – Pitbull",
+            "originalTitle": "Rumba – Pitbull",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1372,
+              "genre": "Latin",
+              "end": 1374
+            }
+          },
+          {
+            "uid": "856dfe00-fc18-4576-a21f-b3c8137770f5",
+            "kind": "song",
+            "title": "אבי הטחול",
+            "originalTitle": "אבי הטחול",
+            "isBanger": true,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": true,
+            "timing": {
+              "start": 1374,
+              "genre": "Mizrahi",
+              "end": 1376
+            }
+          },
+          {
+            "uid": "52e37dbf-c461-428b-9104-60bff08655af",
+            "kind": "song",
+            "title": "פאפית",
+            "originalTitle": "פאפית",
+            "isBanger": true,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": true,
+            "timing": {
+              "start": 1376,
+              "genre": "Mizrahi",
+              "end": 1378
+            }
+          },
+          {
+            "uid": "b407342a-8aaa-40b8-a809-c85a06662638",
+            "kind": "song",
+            "title": "7 лепестков – Hi-Fi",
+            "originalTitle": "7 лепестков – Hi-Fi",
+            "isBanger": false,
+            "isToDownload": false,
+            "isMyIdea": false,
+            "peakOverride": false,
+            "timing": {
+              "start": 1378,
+              "genre": "Russian pop",
+              "end": 1380
+            }
+          },
           {
             "uid": "f124bb63-7c28-4dcb-ae16-e477f604e088",
             "kind": "song",
