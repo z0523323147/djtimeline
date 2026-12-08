@@ -173,7 +173,7 @@ test('sticky ruler selects tracks and follows all-track scrolling without filter
 test('numbered chapters continue on scroll, counted filters and compact accessible navigation',async({page},info)=>{
  await start(page,info.project.name);await original(page);
  await expect(page.locator('.genre-sequence')).not.toHaveAttribute('open','');
- const initial=await page.locator('.track').first().boundingBox();expect(initial!.y).toBeLessThan(info.project.name.includes('short')?700:info.project.name.includes('phone')?780:850);
+ const initial=await page.locator('.track').first().boundingBox();expect(initial!.y).toBeLessThan(info.project.name.includes('short')?700:info.project.name.includes('phone')?820:850);// phone: Export text wraps below ← → (approved layout)
  await expect(page.locator('.track-number').first()).toHaveText('1.');await expect(page.locator('.track-number').last()).toHaveText('126.');
  await expect(page.getByRole('button',{name:'All tracks',exact:true})).toContainText('126');
  await expect(page.getByRole('button',{name:/Downloads/})).toContainText('42');await expect(page.getByRole('button',{name:/Ideas/})).toContainText('2');await expect(page.getByRole('button',{name:/Peaks/})).toContainText('25');
