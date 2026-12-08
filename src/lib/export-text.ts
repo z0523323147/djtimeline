@@ -1,5 +1,33 @@
+import { formatTime } from './documents.ts';
 import type { Track } from './parser.ts';
 import type { Filters } from './search.ts';
+
+const peakMarker = 'הפגזות';
+
+/**
+ * Writes tracks in the original notes format so the text can be imported back:
+ * a time line when the time jumps, a (Genre) line when the genre changes,
+ * then titles with peak / download (--) / idea (///) markers.
+ */
+export function notesText(tracks: readonly Track[]): string {
+  const lines: string[] = [];
+  let previous: Track | undefined;
+  for (const track of tracks) {
+    const time = timeLine(track, previous);
+    if (time) lines.push(time);
+    if (!previous || previous.genre.trim().toLocaleLowerCase() !== track.genre.trim().toLocaleLowerCase()) lines.push('(' + track.genre.trim() + ')');
+    lines.push([track.title.trim(), track.isBanger ? peakMarker : '', track.isToDownload ? '--' : '', track.isMyIdea ? '///' : ''].filter(Boolean).join(' '));
+    previous = track;
+  }
+  return lines.join('\n') + (lines.length ? '\n' : '');
+}
+
+/** Authored tracks get their own start when it doesn't follow on; imported tracks keep their source time line. */
+function timeLine(track: Track, previous: Track | undefined): string {
+  if (track.time === 'Unscheduled') return '';
+  if (track.authored) return !previous || previous.end !== track.start ? formatTime(track.start) : '';
+  return !previous || previous.blockId !== track.blockId ? track.time : '';
+}
 
 /** One track name per line: no times, genres or markers. */
 export function titlesText(tracks: readonly Track[]): string {
